@@ -1,0 +1,334 @@
+% Included after the Letter's reference list. Only the supplement is single column.
+\clearpage
+\onecolumngrid
+\setcounter{equation}{0}
+\renewcommand{\theequation}{S\arabic{equation}}
+\renewcommand{\theHequation}{supp.eq.\arabic{equation}}
+\setcounter{figure}{0}
+\renewcommand{\thefigure}{S\arabic{figure}}
+\renewcommand{\theHfigure}{supp.fig.\arabic{figure}}
+\setcounter{table}{0}
+\renewcommand{\thetable}{S\arabic{table}}
+\renewcommand{\theHtable}{supp.tab.\arabic{table}}
+\newcommand{\smfont}{\fontsize{11}{13.7}\selectfont}
+\newcommand{\smhead}[2]{\par\medskip\phantomsection
+ \pdfbookmark[1]{S#1. #2}{secS#1}
+ \begin{center}\bfseries\fontsize{12}{14}\selectfont S#1.\quad #2\end{center}\nobreak}
+\newcommand{\smstart}[2]{\clearpage\smfont\smhead{#1}{#2}}
+\newcommand{\sublead}[1]{\par\smallskip\noindent\textit{#1.}\enspace}
+\newcommand{\st}{\mathrm{st}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\subspace}{\mathcal V}
+\newcommand{\qE}{q_E}
+\newcommand{\term}[1]{\langle #1\rangle}
+\smfont
+\hypertarget{suppstart}{}
+\pdfbookmark[0]{Supplemental Material}{material}
+\begin{center}
+{\large\bfseries Supplemental Material for\\[3pt]\papername}
+\end{center}
+\noindent
+Sections S1--S5 prove the three thresholds in Eq.~(\ref{eq:thresholds}) of the Letter. Sections S6 and S7 treat extensive loss. Section S8 gives a spatial version with separated observers. Sections S9 and S10 describe the sampling and finite-chain tests. Equation numbers prefixed by S refer to this supplement. References are listed in the Letter.
+
+\smhead{1}{Pauli representatives and simultaneous survival}
+
+\sublead{Binary labels}
+For each qubit write the identity and three Pauli matrices $I,X,Z,Y$ as $(0,0),(1,0),(0,1),(1,1)$. The product of Pauli strings adds labels over $\FF$, the field with two elements. We ignore phases for counting and choose Hermitian representatives for expectation values. On $n$ qubits the symplectic product is
+\begin{equation}
+ [(x,z),(x',z')]=x\cdot z'+z\cdot x'\pmod{2},\qquad x,z,x',z'\in\FF^n .
+ \label{eq:symp}
+\end{equation}
+It is one for an anticommuting pair. Clifford conjugation realizes the full symplectic group on these labels \cite{koenig}. A uniform Clifford induces a uniform symplectic map since each such map has equally many Clifford lifts. The support of a Pauli is the set of sites where it differs from $I$.
+
+\sublead{Why the representatives suffice}
+The input is the product of $k$ copies of $\ketT$ and $s=n-k$ copies of $\lvert0\rangle$. The retained region $A$ has $a=n-e$ sites. Pulling a Pauli on $A$ back through $U$ gives a single signed input Pauli. A nonzero expectation requires a product of $I,Z$ on the last $s$ sites. For an operator $P$ on the first $k$ sites the possible input representatives are thus $P\otimes Z^b$ for $b\in\FF^s$. We call a representative surviving if its image acts trivially on $E$. A logical label is accessible if at least one representative survives. This last definition also applies to a logical label with vanishing expectation.
+For a nonzero expectation on the $T$ inputs, $P$ has letters in $\{I,X,Y\}$. Its absolute expectation is $u^{\wt(P)}$ with $u=2^{-1/2}$ and $\wt(P)=|\supp P|$. We use this logical weight throughout.
+
+\sublead{Symplectic counting}
+Set $\qE=4^{-e}$. A fixed nonzero label survives with probability $\pi_A=(4^a-1)/(4^n-1)\le\qE$. Consider a fixed list of $h$ independent labels. Suppose the first $j$ images survive. The next image has $j$ prescribed symplectic products with them. The corresponding functionals are independent, both on the whole space and on the nondegenerate coordinate space of $A$. Of the solutions, let $b_j$ be the number inside the span of the $j$ images. It is the same in both spaces, is fixed by the prescribed products, and obeys $0\le b_j\le 2^j$.
+
+All admissible next images have equal probability. Indeed, an isometry between two such partial spans maps a basis of paired vectors and a basis of the radical (vectors orthogonal to the whole span) to their counterparts. Pair the radical vectors with duals orthogonal to the paired part, make the duals mutually orthogonal by adding radical vectors, and complete both lists to symplectic bases. The map between these bases extends the original isometry. The number of completions is therefore independent of the chosen image. It follows that
+\begin{equation}
+ \Pr(\text{all }h\text{ survive})=
+ \prod_{j=0}^{h-1}\frac{2^{2a-j}-b_j}{2^{2n-j}-b_j}
+ =\qE^h\big[1+O_h(4^{-a})\big] .
+ \label{eq:joint}
+\end{equation}
+The expansion holds for fixed $h$ as $a\to\infty$. If an extension becomes impossible, the probability is zero. Each feasible factor is at most $\qE$, so $\qE^h$ remains an upper bound at small $a$. For a dependent list it suffices to test any basis. These observations replace any assumption of independent survival.
+
+\smstart{2}{Exact tests with no measurements and their probability laws}
+
+\sublead{Allowed operations}
+A decoder can postpone all discards, letting later gates act trivially on the discarded systems. Refine classical randomness and mixed stabilizer ancillas into pure branches. If the mixed output lies outside the stabilizer octahedron then at least one refined branch does. If a mixture is pure, every branch of positive probability gives that pure state. Absorb each pure stabilizer preparation into a Clifford acting on extra zeroes. An auxiliary Pauli with nonzero expectation is then a product of $I,Z$ and contributes only a sign. Such factors commute and may be removed in testing an anticommuting pair. A deterministic output axis already fixes a stabilizer state.
+
+\sublead{One pair is enough}
+The three axes of a one-qubit Clifford output pull back to an anticommuting pair and its product times $-i$. Conversely, a pair can be completed to a symplectic basis by Sec.~S1, and a final Pauli fixes signs. If both expectations are nonzero, the source strings meet at an odd number of opposite $X,Y$ pairs. Their product contains a $Z$ and has zero expectation. Ordering their weights as $w_1\le w_2$, we obtain
+\begin{align}
+ M_0 &\iff \text{an accessible anticommuting pair with nonzero means has }w_1=1,\ w_2\le3, \label{eq:test0}\\
+ T_0 &\iff \text{both }X_i\text{ and }Y_i\text{ are accessible for some }i\in\{1,\ldots,k\} . \label{eq:testt}
+\end{align}
+Indeed, $2u^2=1$ and $u+u^3>1\ge u+u^4$. Unit Bloch length requires $w_1=w_2=1$ and anticommutation then forces the same site. The recovered axes act as $X_i,Y_i$ for every logical input since the auxiliary factors stabilize the encoding ancillas. Conversely, exact channel recovery of input $i$ would pull each of its axes back to an operator on $A$. Expand this operator in Paulis and take the zero-ancilla matrix element after inverse conjugation. Pauli linear independence requires a surviving representative of that axis. The site may be chosen after learning the encoder.
+
+\sublead{First moments and rare repetitions}
+Let $N_1$ count surviving representatives of the $2k$ individual $X,Y$ axes. Let $N_2$ count pairs of surviving representatives of $X_i,Y_i$ for the same site, with the $X$ axis listed first. The second member of an anticommuting pair survives with conditional probability $\qE$. Thus
+\begin{equation}
+ \EE N_1=2k\,2^s\pi_A,\qquad \EE N_2=k\,2^{2s}\pi_A\qE .
+ \label{eq:zeromean}
+\end{equation}
+For $b=1,2$, define $L_1=2k$, $L_2=k$ and $\lambda_b=L_b2^{-br}$. A basic object is one axis for $b=1$ or one site for $b=2$. In the falling factorial $(N_b)_h$, the terms with $h$ distinct basic objects have $bh$ independent labels. Their contribution by Eq.~(\ref{eq:joint}) is $(L_b)_h 2^{sbh}\qE^{bh}[1+O_h(4^{-a})]$. Different axes on the same site are linearly independent.
+
+For terms with $g<h$ distinct objects, at least one repeated object uses a different representative. The rank is $bg+j$ with $j\ge1$, since a difference gives a nonzero pure auxiliary label. Select the basic objects and a basis of the rows. The remaining rows are linear combinations with only $O_h(1)$ choices. Their total contribution at fixed $g,j$ is bounded by
+\begin{equation}
+ O_h(k^g2^{s(bg+j)}\qE^{bg+j})=O_h\big((k2^{-br})^g2^{-rj}\big).
+ \label{eq:repeat}
+\end{equation}
+If $\lambda_b$ tends to a finite positive $\lambda$, these terms vanish and the factorial moments converge to $\lambda^h$. These moments characterize the Poisson distribution, so $N_b$ converges in law to a Poisson variable of mean $\lambda$. If $\lambda_b\to0$ use the first moment. If $\lambda_b\to\infty$, taking $h=2$ in the same count gives $\Var(N_b)/(\EE N_b)^2=O(k^{-1}(1+2^{br})+4^{-a})=o(1)$.
+
+\sublead{From an axis to a pair}
+Given a surviving $X_i$ representative, consider all $Y_iX_jX_\ell$ with $j<\ell$ distinct from $i$ and all auxiliary choices. Use $X_iX_jX_\ell$ if the first axis is $Y_i$. The conditional count has mean $B=\binom{k-1}{2}2^{-r}$. Two different partners commute. Given the first axis and one partner, the difference between the two partners is a nonzero vector in the orthogonal complement of the first pair. Its conditional survival probability is $(4^{a-1}-1)/(4^{n-1}-1)\le\qE$. Hence the conditional variance is at most $B$. Chebyshev's inequality bounds the expected number of isolated surviving axes by $\EE N_1/B\le 2k/\binom{k-1}{2}$. This vanishes, so $M_0$ and $N_1>0$ agree with probability tending to one. Equation~(\ref{eq:testt}) gives $T_0$ exactly from $N_2>0$.
+
+\smstart{3}{The triangle construction and its critical window}
+
+\sublead{Structure}
+The six source labels $a_1,\ldots,a_6$ in this section are distinct. One choice of logical strings is
+\begin{equation}
+ P=X_{a_1}X_{a_2}X_{a_4},\qquad
+ Q=Y_{a_1}X_{a_3}X_{a_5},\qquad
+ R=Y_{a_2}Y_{a_3}X_{a_6}.
+ \label{eq:words}
+\end{equation}
+Each pair meets at one site with opposite axes and each string has a private site. We call this pattern a triangle. We allow either ordering of the two opposite axes at each intersection and either $X$ or $Y$ at each private site. The private sites ensure linear independence. For any surviving representatives, choose their signs so that each expectation is $u^3$. Products of two strings have a $Z$ at their intersection. The product of all three has three such factors. In particular, the Pauli $M=-iPQR$ of the Letter has zero mean. It is Hermitian because reversing the three pairwise anticommuting factors gives a minus sign. It squares to $I$.
+
+\sublead{A measurement with no rejected outcomes}
+The operators $P,Q,M$ have the commutation relations of $X_1,Y_1,Z_2$ and are independent. A Clifford identifies them with these two-qubit operators. Set $D=-iPQ$ so $DM=R$. Measuring $M$ leaves $\avg P,\avg Q$ unchanged because $PM,QM$ have zero means, and $\avg D_\sigma=\sigma\avg{R}$. A rotation by $\pi$ about $(1,1,0)/\sqrt2$ interchanges the first two Bloch axes and negates the third. This is a Clifford. Applying it on the negative outcome gives the same mixed nonstabilizer qubit on both branches.
+
+For the two-qubit example of Eq.~(\ref{eq:pair}), copy the second computational-basis bit to a new $\lvert0\rangle$ by a controlled-$X$ gate and trace out this copy. Only the second-qubit $I,Z$ components survive. The first-qubit $I,X,Y,Z$ components paired with them correspond to $I,P,Q,D$ and $M,PM,QM,R$. Their respective means are $(1,u^3,u^3,0)$ and $(0,0,0,u^3)$. This proves the claimed density matrix using six sources and one discarded zero ancilla. It has no deterministic nonidentity Pauli. The largest sum of absolute coordinates of a qubit decoded by a two-qubit Clifford is $2u^3$. A fresh pure auxiliary can also output a free state on the boundary, which does not change the test.
+
+If each source is independently prepared in $v\ketT\langle T\rvert+(1-v)I/2$ with $0\le v\le1$, each of the three means becomes $(vu)^3$. The same triangle gives a nonstabilizer output precisely for $3(vu)^3>1$, or $v>\sqrt{2}/\sqrt[3]{3}\simeq 0.98056$. This tests only the specified protocol.
+
+\sublead{Counting templates}
+Let $N_\triangle$ count unordered triples of surviving representatives, retaining the choices of the auxiliary $Z$ strings. There are $(k)_6$ ways to assign the six labeled positions, $2^6$ choices of axes, and $2^{3s}$ auxiliary assignments. Each unordered triple occurs $3!$ times. Equation~(\ref{eq:joint}) gives $\EE N_\triangle=\lambda_\triangle[1+O(4^{-a})]$, with $\lambda_\triangle$ as in Eq.~(\ref{eq:tri}).
+
+The seven nonzero sums in one logical span have weights $3,3,3,5,5,5,6$. Two independent directions cover at least five sites and the full span covers six. If two triples intersect in $j$ independent full labels, projection onto their logical strings preserves these $j$ dimensions because the projection is injective on each triple's span. Thus they must share at least $d_j=3,5,6$ sites for $j=1,2,3$, respectively. There are $O(k^{12-d_j}2^{s(6-j)})$ choices, by choosing a basis of the $6-j$ labels first. Rank-six pairs contribute at most $(\EE N_\triangle)^2[1+O(4^{-a})]$. Consequently
+\begin{equation}
+ \frac{\Var(N_\triangle)}{(\EE N_\triangle)^2}
+ =O\left(4^{-a}+k^{-3}2^r+k^{-5}2^{2r}+k^{-6}2^{3r}\right).
+ \label{eq:trivar}
+\end{equation}
+It tends to zero when $r-2\log k\to-\infty$. This proves achievability on that side of the threshold.
+
+\sublead{Poisson limit for the sufficient test}
+Let $r-2\log k\to z$ along any admissible sequence. In a fixed factorial moment, append one triple at a time. If its span intersects the preceding span in dimension $j$, the additional weighted count is $O_h(k^{6-d_j}2^{-(3-j)r})$, with $d_0=0$. Indeed, $j$ independent combinations are fixed by earlier labels, so at least $d_j$ sites are already used and only $3-j$ auxiliary rows remain free. These factors are bounded for all $j$, and vanish for $j=1,2$. At the first overlap in logical sites, $j=0$ costs at least an extra $k^{-1}$. At that first overlap $j=3$ is impossible. Earlier triples have disjoint supports, so each weight-three string in their span comes from a single earlier triple, and the three intersecting strings would repeat that triple exactly. All overlapping contributions thus vanish. Disjoint triples give limiting factorial moments $[(64/6)2^{-3z}]^h$. This yields Fig.~\ref{fig:scaling}(c) for the triangle event, without assuming optimality inside the window.
+
+\smstart{4}{Reduction of the one-measurement converse}
+
+\sublead{Two rare events}
+We prove that single-copy success with at most one measurement, $M_1$, requires at least one of the following events.
+\par\smallskip\noindent\textbf{(A)}\enspace A nonidentity surviving input representative has nonzero expectation and logical weight at most two. This includes a surviving nontrivial auxiliary stabilizer of logical weight zero.
+\par\smallskip\noindent\textbf{(B)}\enspace Three linearly independent logical Pauli labels are accessible and their combined logical support contains at most six sites. This event permits all Pauli letters, including $Z$.
+\par\smallskip
+Their probabilities admit the bounds
+\begin{align}
+ \Pr(\mathrm{A})&\le 2^{-r}\sum_{w=0}^2\binom{k}{w}2^w ,
+ \label{eq:short}\\
+ \Pr(\mathrm{B})&\le 2^{-3r}\sum_{j=1}^6\binom{k}{j}4^{3j}.
+ \label{eq:smalltriple}
+\end{align}
+For the first inequality, omit the full identity before applying the survival bound, then overcount the remaining choices. For the second, pick the sites, overcount the logical triples, and allow three auxiliary assignments. Independent logical labels give independent full labels, so Eq.~(\ref{eq:joint}) bounds joint survival by $\qE^3$. Both probabilities vanish for $r-2\log k\to+\infty$.
+
+Suppose neither event occurs. All nonzero means of nonidentity Paulis on the retained state then have magnitude at most $u^3$, and $M_0$ is impossible by Eq.~(\ref{eq:test0}).
+
+\sublead{Reduction to a single conditional expression}
+Fix a nonzero-probability branch, including the purely classical choices. As in Sec.~S2 retain discarded systems, include pure zero ancillas, and conjugate the measured Pauli $M$ back through all earlier Clifford gates. Conjugate the three output axes back through the chosen later Clifford gates and to the same frame. This gives Hermitian anticommuting strings $S_1,S_2,S_3=-iS_1S_2$. If any anticommutes with $M$, exactly two do. Their conditional expectations vanish, so Eq.~(\ref{eq:oct}) is impossible. Otherwise, the projectors $\Pi_\sigma=(I+\sigma M)/2$ give
+\begin{equation}
+ \frac{\avg{\Pi_\sigma S_i\Pi_\sigma}}{\avg{\Pi_\sigma}}
+ =\frac{\avg{S_i}+\sigma\avg{S_iM}}{1+\sigma c},
+ \qquad c=\avg M\ge0 .
+ \label{eq:condS}
+\end{equation}
+Choose the sign of $M$ so that $c\ge0$. If $c=1$, the measurement leaves the state unchanged. For axis $i$, call either Pauli string $S_i$ or $S_iM$ active if its mean is nonzero. If either absolute mean is one, $S_i$ is deterministic in the selected branch. Indeed, a Pauli with expectation $\pm1$ acts by that sign on the support of the state, and $M$ acts by $\sigma$ after projection. The output is then free. Excluding this case, the mean of each active string has magnitude at most $u^3$. Added pure ancillas contribute only fixed signs to these means.
+
+\sublead{Three contributing axes}
+Strings from different axes anticommute. After we pull them back to the inputs, any two such active strings have a product containing a logical $Z$. If one axis has two active strings, multiply each by an active string from a second axis. The products give the two strings of the third axis up to phases. Neither can be active. Hence if all three axes contribute, they have one active string each.
+
+The product of these three active strings contains a logical $Z$. Each site with three nonidentity letters produces an even number of opposite-axis pairs. The total number of such pairs over all sites is odd because each pair of strings anticommutes. Thus at least one site has $X,Y,I$ in some order. Since the three-axis product is proportional to either $I$ or $M$, this proves $c=0$ and excludes a linear relation between the three logical labels. Satisfying Eq.~(\ref{eq:oct}) requires weights $3,3,3$, because $2u^3+u^4<1$. Each pair has an opposite-axis contact. A site with two letters accounts for at most one contact and a site with three letters for at most two. The total support is at most $9-3=6$, contradicting the exclusion of (B).
+
+\smstart{5}{The bound for two axes, including biased outcomes}
+
+One contributing axis cannot take a qubit outside the octahedron. Suppose exactly two axes contribute. Call an axis single or double according to whether one or both of its strings in Eq.~(\ref{eq:condS}) are active. We compare the sum of the absolute numerators with $1+\sigma c$.
+
+Choose one active string $P$ from the first axis and one $Q$ from the second. They anticommute. When an axis is double, $M$ is the product of its two active strings. The logical projection of $M$ is nonzero, since otherwise $M$ would be deterministic. This projection commutes with the logical projections of $P,Q$ because the auxiliary factors commute. It is thus independent of the projected $P,Q$, which span a nondegenerate plane. The same independence holds when $0<c<1$ with both axes single. In these cases a combined support of at most six for $P,Q,M$ gives (B).
+
+\sublead{Unbiased measurement, $c=0$}
+Two active strings contribute at most $2u^3<1$. With three active strings, all must have weight three since $2u^3+u^4<1$. The two on the double axis commute. Their product $M$ has zero expectation. As their auxiliary factors are diagonal, these strings meet on opposite source axes at a positive even number of sites. This costs at least two shared sites. The third string must overlap the first two, leaving at most six sites in the union.
+
+For four active strings the sum of the labels is zero, so any occupied site occurs twice or four times. The product $M$ of either pair has at least two logical $Z$ factors. At both sites all four strings are present. If the union has size at least seven, the total weight $W$ is even and at least $18$. Every individual weight is at most $W/2-2$. The convexity of $u^w$ implies that the sum of the four absolute means is largest when weight is shifted from a smaller weight to a larger one until a bound is reached. Under these constraints an extremal sorted list is $(3,3,W/2-4,W/2-2)$. The resulting upper bound is
+\begin{equation}
+ 2u^3+u^{W/2-4}+u^{W/2-2}\le 2u^3+u^5+u^7<1 .
+\end{equation}
+Thus a successful branch would again require (B).
+
+\sublead{Biased measurement, $0<c=u^\ell<1$}
+Here $\ell\ge3$. With two single axes, success requires $\sigma=-1$ and $P,Q,M$ all of weight three, since $2u^3+u^4<1$. Both $PM$ and $QM$ have zero mean. Thus $P$ and $Q$ must each meet $M$ on opposite axes at least twice by commutation. The union has size at most $3+1+1=5$.
+
+On a double axis the active strings have no opposite-axis contact because their product has nonzero mean. Their means have the same sign when $c>0$, so the positive branch adds their magnitudes and the negative branch takes the difference. The logical weights differ by at most $\ell$. The smaller absolute mean is thus at least $c=u^\ell$ times the larger. The difference is at most $u^3(1-c)$. With at least one double axis the negative branch fails since $u^3(2-c)<1-c$ for $0<c\le u^3$. In the positive branch with one double and one single axis, all three weights must be three and hence $\ell\le6$. This fails because $3u^3<1+u^6$.
+
+Finally, suppose both axes are double and $\sigma=+1$. For each axis the two strings coincide outside the support of $M$, with common external weight $d'$. They divide the $\ell$ internal sites into sets of sizes $b$ and $\ell-b$, acting along the same axis as $M$ wherever present. Anticommutation between axes must come from an external site, so $d'\ge1$. The absolute numerator for one axis is $u^{d'+b}+u^{d'+\ell-b}$. Its maximum for fixed $d'$ is reached at the smallest admissible $\min(b,\ell-b)=\max(0,3-d')$ by convexity.
+For $\ell=3$, necessarily $d'\ge2$ and $2(u^3+u^4)<1+u^3$. For $\ell\ge6$ the two axes contribute at most $2(u^3+u^{\ell-1})\le1+u^\ell$. For $\ell=4,5$, if either external weight is at least two the sum is bounded by $2u^3+u^{\ell-1}+u^{\ell+1}\le1+u^\ell$. Otherwise both external weights equal one, and the two axes must share that site. The union has at most $\ell+1\le6$ sites. This exhausts all cases and proves the converse.
+
+\smstart{6}{An extensive lower bound on the number of measurements}
+
+\sublead{An observable bound along a branch}
+For any density matrix $\rho$ define
+\begin{equation}
+ \mu(\rho)=\max\big(\{|\tr(\rho P)|:\ P\text{ Pauli},\ |\tr(\rho P)|<1\}\cup\{0\}\big).
+ \label{eq:mu}
+\end{equation}
+When some magnitude lies strictly between zero and one, $\mu$ is one minus the magic gap of Ref.~\cite{bu}. Our convention gives zero if all magnitudes are zero or one. We only need a bound on the nonunit magnitudes. Clifford conjugation permutes these magnitudes, and a partial trace restricts the set. Tensoring with a pure stabilizer ancilla multiplies each by zero or one. More generally $\mu(\rho\otimes\tau)=\max\{\mu(\rho),\mu(\tau)\}$, by factorization and the available identity factor. No convexity of $\mu$ is assumed. We condition on any classical mixing first, as in Sec.~S2.
+
+Let $M$ be a Hermitian Pauli measured on this state. An outcome of nonzero probability leaves the state unchanged if $|\avg M|=1$. Otherwise every anticommuting Pauli becomes zero in expectation. For $P$ commuting with $M$, write $a_P=\avg P$, $b_P=\avg{PM}$ and $c_M=\avg M$. If $|a_P|=1$, then $P\rho=a_P\rho$ and $b_P=a_P c_M$, so the conditional mean is $a_P$. If $|b_P|=1$, then $a_P=b_P c_M$ and the conditional mean is $\sigma b_P$. In all other cases
+\begin{equation}
+ \left|\frac{a_P+\sigma b_P}{1+\sigma c_M}\right|\le\frac{2\mu}{1-\mu}.
+ \label{eq:step}
+\end{equation}
+Let $\mu_m$ denote $\mu$ on the chosen branch after $m$ measurements, with $\mu_0$ its initial value. The map $f(x)=2x/(1-x)$ is increasing for $0\le x<1$. Applying it to the bound below increases $m$ by one. Thus, whenever the intermediate bounds stay below one,
+\begin{equation}
+ \mu_m\le\frac{2^m\mu_0}{1-(2^m-1)\mu_0}.
+ \label{eq:iterate}
+\end{equation}
+In particular $(2^{m+2}-1)\mu_0\le1$ guarantees positive denominators and an upper bound of $1/3$ at every step. If an output qubit has a deterministic axis it is a Pauli eigenstate. Otherwise its three coordinates sum in absolute value to at most one. The argument holds on every branch irrespective of the choice of future operations or the probability of the branch. Mixing the resulting free qubits preserves the octahedron.
+
+\sublead{Applying the bound to random codes}
+Let $r/k\to\beta>0$ and $0<\delta<1/2$, $d=\lfloor\delta k\rfloor$. Count all surviving nonidentity labels with nonzero mean and weight at most $d$. For weight $w$ there are at most $\binom{k}{w}2^w2^s$ possibilities. Each has survival probability at most $4^{-e}$. For $h_2(x)=-x\log x-(1-x)\log(1-x)$,
+\begin{equation}
+ \sum_{w=0}^d\binom{k}{w}\le 2^{k h_2(\delta)} .
+\end{equation}
+Indeed, $\delta^w(1-\delta)^{k-w}\ge2^{-k h_2(\delta)}$ over this range and the full binomial probability sum is one. Hence, except on a set of codes of probability at most $2^{-r+k[h_2(\delta)+\delta]}$, the initial maximum satisfies $\mu_0\le 2^{-(d+1)/2}$. If $h_2(\delta)+\delta<\beta$, this exception is exponentially rare. Substitution in Eq.~(\ref{eq:iterate}) shows that success requires $m>(d+1)/2-2$. Even if the decoder has several independent copies of the same marginal for the same $U,E$, the bound holds for the total number of binary measurements on the branch.
+
+\sublead{A different test with entangled references}
+Replace the $k$ sources by halves of Bell pairs and keep the other halves as references. Replacing $2^w$ by $3^w$ in the count also excludes logical strings containing $Z$. When $h_2(\delta)+\delta\log 3<\beta$, with high probability every reference subset of size at most $d$ is uncorrelated with $A$. Indeed a nontrivial reference Pauli could have a nonzero joint coefficient with an $A$ Pauli only if the transposed input Pauli had an accessible representative. All such coefficients vanish. This is a channel test with the other logical inputs maximally mixed. The magic experiment uses the known product of $T$ states.
+
+\smstart{7}{Recovery at a finite yield without postselection}
+
+\sublead{Replacing the lost subsystem}
+Let $\rho_{\rm in}$ denote the unencoded state and let $P_E(\lambda)$ range over Pauli strings on $E$ with labels $\lambda\in\FF^{2e}$, extended by the identity on $A$. Define $F_\lambda=U^\dagger P_E(\lambda)U$. Averaging a state over these Paulis removes every term with a nonidentity factor on $E$, as half the strings reverse its sign. Thus the decoder may append $I_E/2^e$ using free ancillas and apply $U^\dagger$, obtaining
+\begin{equation}
+ U^\dagger\big[\tr_E(U\rho_{\rm in}U^\dagger)\otimes I_E/2^e\big]U
+   =4^{-e}\sum_{\lambda\in\FF^{2e}}F_\lambda\rho_{\rm in}F_\lambda^\dagger .
+ \label{eq:twirl}
+\end{equation}
+The tensor factors on the left are placed back in their original positions. Conditional on the uniform hidden label $\lambda$, the last $s$ zeroes become the computational-basis state $\lvert B\lambda\rangle$, where $B$ gives the $X$ components of $F_\lambda$ on those sites. All label maps in this section are binary and linear. Phases cancel in each summand.
+
+\sublead{Using the noiseless checks coherently}
+Choose a linear map $J$ from $\FF^s$ to $\FF^{2e}$ with $BJy=y$ on $\operatorname{im}B$, extending it arbitrarily on a complement. Apply the logical part of $F_{JB\lambda}$ controlled by the last $s$ qubits. This operation needs only controlled Pauli gates, one fixed product per control bit. The control register is already a classical mixture of basis labels, so any phase depending on it drops out. Discarding the controls leaves the residual error labeled by
+\begin{equation}
+ \eta=(I+JB)\lambda,\qquad B\eta=0 .
+\end{equation}
+The decoder uses no measurements at this stage and requires no full-rank assumption. For each fixed $v\ne0$, $\Pr(Bv=0)\le2^{-s}/(1-4^{-n})$. The union bound gives $\Pr(\ker B\ne\{0\})\le 2^r/(1-4^{-n})$, proving full recovery for $r\to-\infty$. On the other side, if $r\to+\infty$ then $\dim\ker B\ge r$. A vector in that kernel acts only by $I,Z$ on the zero ancillas. Exact erasure correction for every logical input would require it to act trivially on the sources, since an erased operator cannot distinguish logical inputs. The expected number of nonidentity code stabilizers supported on $E$ is at most $2^{s-2a}=2^{r-2k}$. Markov's inequality bounds the probability of at least $2^r-1$ such stabilizers by $2^{r-2k}/(2^r-1)$. This vanishes.
+
+\sublead{Noisy checks on sacrificial sources}
+Fix $m$ source positions before drawing $U$. Let $H\eta$ give the commutation signs, as bits, of $F_\eta$ with $X$ on those sites. Since each source has $\avg X=u$, the $m$ measured outcomes, coded as $0$ for $+1$, give $H\eta+\xi$. The bits of $\xi$ are independent with $\Pr(\xi_i=1)=p=(1-u)/2$. Their conditional law is independent of $U$ and $\eta$ because for each fixed error the source state is a product.
+
+Choose the candidate $\hat\eta\in\ker B$ that minimizes the Hamming distance to the observed bits after applying $H$. Break ties arbitrarily. For a binary string $\wt$ counts the ones. If $\wt(\xi)\le qm$ but the label is wrong, some nonzero $v=\hat\eta+\eta$ satisfies $Bv=0$ and $\wt(Hv+\xi)\le qm$. For a fixed $v\ne0$ before conditioning on either check, the binary Pauli of $F_v$ is uniform outside zero. The coordinates in $Bv$ and $Hv$ concern disjoint qubits. Thus for fixed noise
+\begin{equation}
+ \Pr_U\{Bv=0,\ \wt(Hv+\xi)\le qm\}
+ \ \le\ \frac{2^{2n-s-m}\sum_{j=0}^{\lfloor qm\rfloor}\binom mj}{4^n-1}
+ \ \le\ \frac{2^{-s-m[1-h_2(q)]}}{1-4^{-n}} .
+\end{equation}
+Summing over at most $4^e-1$ differences proves Eq.~(\ref{eq:bound}). For Eq.~(\ref{eq:rate}) choose $q>p$ close enough that $\gamma[1-h_2(q)]>\beta$. The binomial tail and union bound then decay exponentially. Markov's inequality gives vanishing error for typical encoders. Apply $F_{\hat\eta}$ on the unmeasured sites. Their joint trace distance (half the trace norm of the difference) from the target product is at most the error probability by convexity. The value $1-h_2(p)\simeq0.399124$ is a sufficient rate parameter for this decoder.
+
+\smstart{8}{Two observers with no joint quantum gates}
+
+Access to the union of two regions need not require bringing the regions together. This section separates joint Clifford extraction from a protocol using local measurements and classical communication. Related work shows that magic can be localized even from correlations of separable states \cite{wei}. We count binary Pauli measurements in a specific random encoding ensemble.
+
+\sublead{Model}
+Fix a disjoint partition $A=A_L\cup A_R$ before drawing $U$. There is a single copy of the encoded marginal. Observers have local stabilizer ancillas, arbitrary local Clifford unitaries, local Pauli measurements, discards, and classical communication. They have no additional shared entanglement. They may select the receiving side based on $U,E$. We first show that if $M_0$ holds jointly, two local measurements suffice. We then give an interval of $r$ where one local measurement fails with high probability.
+
+\sublead{Sufficiency of two}
+Consider the pair with nonzero means from Sec.~S2. Factor its representatives as $P=P_L\otimes P_R$ and $Q=Q_L\otimes Q_R$. Since the global pair anticommutes, exactly one local pair anticommutes. Suppose this is the left pair. The right observer can jointly measure the commuting $P_R,Q_R$ and send their signs $p_R,q_R$. The left observer decodes $P_L,Q_L$ to $X,Y$ and corrects their signs by a Pauli. The induced sign on $Z$ is $p_R q_R$.
+
+For the joint projectors $\Pi_{p_R,q_R}$ of the two right observables, summing $p_R\Pi_{p_R,q_R}$, $q_R\Pi_{p_R,q_R}$, and $p_Rq_R\Pi_{p_R,q_R}$ over both outcomes gives $P_R,Q_R,P_RQ_R$, respectively. Therefore the three output means after averaging corrected branches are exactly
+\begin{equation}
+ \avg{P_L\otimes P_R},\qquad
+ \avg{Q_L\otimes Q_R},\qquad
+ \avg{(-iP_LQ_L)\otimes(P_RQ_R)} .
+\end{equation}
+These specify the original joint output. Individual conditional states can differ. Redundant or identity factors need fewer measurements. The protocol uses at most two classical bits in one direction.
+
+\sublead{Necessity in a random-code window}
+Let $r\to+\infty$ and $\log k-r\to+\infty$, with each side occupying at least a fixed fraction of $A$. Then $M_0$ holds jointly with high probability. Exclude any nonidentity surviving code stabilizer on $A$ at probability cost at most $2^{-r}$. By Eq.~(\ref{eq:survive}) applied to each side, the probability that either side supports a logical label of weight between 1 and 14 is bounded by
+\begin{equation}
+ 2^{-r}\left(4^{-|A_R|}+4^{-|A_L|}\right)
+          \sum_{w=1}^{14}\binom{k}{w}3^w=o(1).
+ \label{eq:sides}
+\end{equation}
+All three nonidentity axes are counted, even those with zero mean. In this window $a=k+s/2-r/2$ is at least linear in $k$. In the absence of the excluded events, the absolute mean of each local nonidentity Pauli is at most $u^{15}$. A single measurement on the receiving side fails by Eq.~(\ref{eq:step}).
+
+Suppose the only measurement is on the remote side, of a Pauli $M$. Condition on its sign and pull the receiver's output axes back to $S_i$. A zero-mean factor on a fresh pure ancilla removes the associated term. Fixed ancillary signs can be absorbed. If the measurement acts on the remote physical system as identity, no steering occurs. If a receiver axis is a deterministic auxiliary observable, the output is free. For the remaining cases the bare receiver means and $|\avg M|$ are bounded by $u^{15}$. Of the three strings $S_iM$ in Eq.~(\ref{eq:condS}), at most one can be active with logical weight at most seven. Otherwise the product of two such strings cancels $M$ and yields a nontrivial receiver Pauli with logical weight at most 14. It is nontrivial because the two active receiver axes anticommute. This contradicts Eq.~(\ref{eq:sides}) or the exclusion of code stabilizers. Thus every potentially magical branch obeys
+\begin{equation}
+ |x|+|y|+|z|\le
+ \frac{u+2u^8+3u^{15}}{1-u^{15}}<0.854 .
+\end{equation}
+Two local binary measurements are therefore necessary and sufficient with probability tending to one in this window. The lower bound concerns measurement count. It leaves open how many communicated bits suffice when more measurements are allowed.
+
+\smstart{9}{Numerical methods and finite-size controls}
+
+\sublead{Exact sampling of the uniform Clifford ensemble}
+The preimage of the erased Pauli algebra is a uniform nondegenerate symplectic subspace of dimension $D=2e$. Sample $D$ independent uniform binary rows of length $2n$ and condition on invertibility of their symplectic Gram matrix, the matrix of pairwise products in Eq.~(\ref{eq:symp}). Each nondegenerate subspace has equally many ordered bases, so this gives the required law. A candidate survives exactly when it commutes with the whole erased algebra. For each logical string this gives $D$ linear equations for its auxiliary $Z$ factors. Eliminate the $s$ auxiliary columns. Store the residual columns for $X_i,Y_i$. Their binary sum is the $Z_i$ column. A logical string is accessible precisely when its columns sum to zero over $\FF$.
+
+The program integrates out unused rows. First work before conditioning on invertibility. The $s$ auxiliary $X$ columns have rank $l$. When a column is added at current rank $j$, the rank increases with probability $1-2^{j-D}$. Put the nonzero row pivots on top by an invertible row transformation determined by these columns. Conditional on them, the remaining logical and auxiliary $Z$ coordinates are still independent uniform bits. The bottom $D-l$ logical rows are the required checks. Let $v$ be the nullity of their symplectic Gram matrix.
+
+The auxiliary $Z$ bits make the top $l\times l$ Gram block uniform alternating and the cross block independently uniform. This follows by changing auxiliary basis so that the pivot rows have $X$ matrix $[I_l\ 0]$, with the dual change on $Z$. Eliminate the nondegenerate part of the bottom block. The $l\times v$ cross block against its radical must have full column rank. Pairing these $v$ directions leaves a uniform alternating matrix of size $l-v$. Reject for $v>l$. Otherwise the exact acceptance probability is
+\begin{equation}
+ \prod_{i=0}^{v-1}(1-2^{i-l})\ \prod_{j=1}^{(l-v)/2}(1-2^{1-2j}).
+ \label{eq:accept}
+\end{equation}
+The first product adds independent columns one at a time. For an alternating matrix of even size $2j$, its first row is nonzero with probability $1-2^{1-2j}$. Pairing off that direction leaves a uniform alternating matrix of size $2j-2$. This gives the second product. The calculation never treats the final syndrome columns as independent.
+
+\sublead{Search and validation}
+To test Eq.~(\ref{eq:test0}), find a zero column and match the opposite axis's column by a sum of zero, one, or two columns on other distinct sites. To find triangles, list zero-sum triples on distinct sites. Join two triples if they share exactly one site with opposite axes. A three-cycle using six sites is a witness. $W_1$ is the union of this witness and $M_0$. The simulation searches for no other one-measurement protocols. The supplied tests compare these searches to direct enumeration on 900 small instances, check all 720 two-site symplectic transformations, and compare projected and full sampling for four systems. They also check Eq.~(\ref{eq:pair}) by matrix multiplication, all 120 ordered anticommuting pairs on two qubits, and the Pauli average in Eq.~(\ref{eq:twirl}).
+
+\begin{center}
+\begin{tabular}{@{}rrrrrrr@{}}
+\toprule
+$k$ & $s$ & $e$ & Draws & $T_0$ & $M_0$ & $W_1$\\
+\midrule
+64 &64&36&4096&1&1583&4096\\
+64 &64&37&4096&0&511&4096\\
+64 &64&38&4096&0&92&4077\\
+64 &64&39&4096&0&13&502\\
+64 &64&40&4096&0&0&10\\
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent\textbf{Table S1.} Selected counts from Fig.~\ref{fig:extract}(b). At $e=38$, $W_1$ adds 3985 successes on the same draws. The separate pointwise 95\% Wilson intervals are $[1.84,2.75]\%$ for $M_0$ and $[99.28,99.70]\%$ for $W_1$. A count of zero is a finite observation. The dataset for Fig.~\ref{fig:scaling}(c) uses a separate set of random seeds.
+
+\smstart{10}{Local circuits, paired controls, and reproducibility}
+
+\sublead{Two simultaneous joins}
+Number sites from one in an open chain with $n$ divisible by six. Odd sites start in $\ketT$ and even sites in $\lvert0\rangle$. For $4n/3$ layers we forbid the two bonds after sites $n/3$ and $2n/3$. We then enable both bonds. Layers alternate odd and even left endpoints, with odd endpoints first after joining. The first gates across both cuts thus occur in the second layer. Every gate is independent and uniform over the 720 two-qubit binary symplectic transformations. Clifford phases can be omitted since signs of accessible strings can be tracked and corrected. We evolve the columns of all $2k$ logical axes and $s$ auxiliary $Z$ factors, then restrict to $E$ and eliminate auxiliary columns. All readouts are evaluated on the unmeasured trajectory.
+
+For Fig.~\ref{fig:join} leave $\lfloor(n-e)/2\rfloor$ sites on the left and the remaining $n-e-\lfloor(n-e)/2\rfloor$ sites on the right. Each parameter set has $r-2\log k\simeq0.830075$. We compare to independent draws of global uniform Clifford encoders of the same sizes. The comparison tests finite-time agreement of the chosen events only.
+
+\begin{center}
+\begin{tabular}{@{}rrrrrrrr@{}}
+\toprule
+$n$ & $k$ & $e$ & $r$ & $M_0(t=n)$ & $W_1(t=n)$ & Global $M_0$ & Global $W_1$\\
+\midrule
+48&24&17&10&105&1158&68&1019\\
+96&48&30&12&30&1364&20&1358\\
+192&96&55&14&16&1547&18&1565\\
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent\textbf{Table S2.} Each count is out of 2048 samples. The same local trajectory supplies all times at one size. The simulations use unrestricted decoding on the union of the ends. The results do not establish a universal front velocity or the converse of Sec.~S5 for local circuit ensembles.
+
+\sublead{Fixed-size spatial controls}
+In a separate experiment take $n=96$, $k=s=48$, and $e=27$. Compare three retained regions of size 69 on the same trajectories. The disjoint ends are $L=\{1,\ldots,34\}$ and $R=\{62,\ldots,96\}$. The centered region is $\{14,\ldots,82\}$ and the left interval is $\{1,\ldots,69\}$. At $t=128$ neither end individually passes $M_0$ on any of the 2048 samples. Their union passes on 1600. Of those, 1574 fail $T_0$. The centered interval passes $M_0$ on 1601 and the left interval on 2040. There are 335 samples with only the union successful relative to the centered interval and 336 with only the centered interval successful. For the left interval the corresponding counts are 7 and 447. Thus the gain over either end alone does not imply a saving in total spatial support. This circuit uses only the geometry of a double joining quench \cite{caputa,bai}.
+
+\sublead{A finite check of the converse}
+For the two anticommuting active strings $P,Q$ and the commuting measurement $M$ in Sec.~S5, take a combined support of seven sites. Enumerate $I,X,Y$ for $P,Q$ and $I,X,Y,Z$ for $M$ at each site, up to site permutations and local exchanges of $X,Y$. These exchanges preserve $\ketT$ up to a phase and can reverse the sign of $M$. Require each of the seven nonempty products of $P,Q,M$ to have mean of magnitude at most $u^3$. For the 34\,389 remaining patterns, compute Eq.~(\ref{eq:condS}) for both outcomes from single-site matrices. The largest sum of absolute coordinates is $0.957107$ to six decimals.
+
+\sublead{Reproduction}
+The \href{\repo}{repository} provides the source tables and seed rules. \href{\repo/blob/main/experiment.py}{\texttt{experiment.py}} generates \texttt{global.csv} and \texttt{joining.csv}. \href{\repo/blob/main/window.py}{\texttt{window.py}} generates \texttt{global\_window.csv} and \texttt{joining\_window.csv}. The first pair contains 35 global parameter sets and 2048 local trajectories. The second contains 33 global sets and 2048 trajectories for each of three lengths. Each random stream has a fixed seed assigned before parallel execution. Reported intervals describe independent draws at a given parameter or time, without a simultaneous coverage claim. \href{\repo/blob/main/verify.py}{\texttt{verify.py}} performs the consistency checks. \href{\repo/blob/main/figures.py}{\texttt{figures.py}} regenerates the plots from counts. Python 3.12, NumPy, and ReportLab were used for the calculations, checks, and figures. The numerical work concerns the few-measurement regimes. Equation~(\ref{eq:rate}) is an analytical achievability bound.
+

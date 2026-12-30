@@ -1,0 +1,9 @@
+APS guide estimate, not an editorial count
+Core text incl. captions and data availability (wordcount.tex): 2742
+Single-column equation rows: 12 x 16 = 192
+figures/extraction.pdf, 1 column(s), width/height 1.1714, rounded up: 149
+figures/scaling.pdf, 2 column(s), width/height 3.6957, rounded up: 203
+figures/joining.pdf, 1 column(s), width/height 1.3743, rounded up: 130
+Figure equivalents: 482. Core tables: 0.
+Estimated length: 3416 / 3750, headroom: 334
+Abstract (raw TeX characters, excluded): 598
