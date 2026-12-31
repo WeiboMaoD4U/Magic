@@ -4,6 +4,8 @@
 
 *Erasure Thresholds for Extracting Magic from Random Quantum Codes* 是一份按 *Physical Review Letters* 体例排版的研究草稿。第 1–4 页为双栏正文、图与参考文献，第 5–14 页为单栏 Supplemental Material。推导、代码与写作使用了 OpenAI Codex，尚待研究者复核，未署名、未投稿。
 
+**[全息课题 · 全息真空需要多少四方非局域魔性？](holography/README.md)**　·　[英文研究稿与证明](holography/ModularMagic.pdf)　·　[复现数据](holography/data/)
+
 ## 一次测量改变了什么？
 
 把 $k$ 个 $T$ 态和 $s$ 个初态为零的辅助量子比特一起编码，再擦除已知位置的 $e$ 个比特。存储器可能已经无法恢复任意输入，却仍能交出一个具有魔性的量子比特。对单个比特，只要三个 Pauli 期望值满足 $|x|+|y|+|z|>1$，就能确认它具有魔性。这个判据允许混态。
@@ -45,6 +47,8 @@
 可固定一个小的正裕量 $\epsilon$，要求输出满足 $|x|+|y|+|z|\ge1+\epsilon$，并对所有一次测量方案重新优化。先搜索不同权重的三条串，再推导不能成功的上界。关键是区分某个构造失效和整个测量优势消失。
 
 ### 4 · 能否从三方纠缠谱定量约束全息码中的几何响应？
+
+相关的[四方模流课题](holography/README.md)研究静态谱遗漏的能流方向，并提出检验大中心荷真空魔性下界的具体方案。
 
 [Cao 等](https://arxiv.org/abs/2603.13475) 把近似纠错码的面积项响应与编码映射的 Choi 态三方非局域魔性联系起来。[Akella](https://arxiv.org/abs/2611.13071) 给出了利用边缘谱、反射谱和负性谱判断三方非局域魔性是否为零的条件。能否把这种零值判据推进到响应大小的界？
 

@@ -1,0 +1,48 @@
+\documentclass[tikz,border=9pt]{standalone}
+\usepackage[UTF8,fontset=fandol]{ctex}
+\usepackage{amsmath,pgfplots}
+\usepgfplotslibrary{groupplots}
+\pgfplotsset{compat=1.18}
+\definecolor{ink}{HTML}{162F44}
+\definecolor{sea}{HTML}{00766B}
+\definecolor{fire}{HTML}{B44621}
+\definecolor{muted}{HTML}{516879}
+\definecolor{grid}{HTML}{D9E2E7}
+\definecolor{bg}{HTML}{FAFCFC}
+\pagecolor{bg}
+\begin{document}
+\begin{tikzpicture}[font=\sffamily, text=ink]
+\begin{groupplot}[
+ group style={group size=2 by 1,horizontal sep=2.3cm},
+ width=8.6cm,height=5.75cm,scale only axis,clip=false,
+ axis lines=left,axis line style={muted},grid=major,grid style={grid},
+ tick align=outside,tick style={muted},ticklabel style={font=\sffamily\small},
+ xticklabel style={/pgf/number format/1000 sep={}},
+ legend style={draw=none,fill=bg,font=\sffamily\small,inner sep=2pt},
+ legend cell align=left,title style={align=left,at={(0,1.09)},anchor=south west,
+ font=\sffamily\bfseries\large,inner sep=0pt},label style={font=\sffamily\small},
+]
+\nextgroupplot[xmin=-.50,xmax=.5,ymin=-.023,ymax=.275,
+ yticklabel style={/pgf/number format/fixed},
+ xtick={-.48,-.24,0,.24,.48},ytick={0,.05,.10,.15,.20,.25},
+ title={自由费米子链的模流响应},legend style={at={(0.50,0.98)},anchor=north},
+ xlabel={模时间 $t$},ylabel={熵的变化（自然对数）}]
+\addplot[sea,very thick,smooth] table[x=time,y=vacuum_cft,col sep=comma]{data/profiles.csv};
+\addlegendentry{真空}
+\addplot[fire,very thick,smooth] table[x=time,y=boost_cft,col sep=comma]{data/profiles.csv};
+\addlegendentry{有能流的态}
+\addplot[sea,only marks,mark=*,mark size=1.95pt] table[x=time,y=vacuum,col sep=comma]{data/profiles.csv};
+\addplot[fire,only marks,mark=square*,mark size=1.9pt] table[x=time,y=boost,col sep=comma]{data/profiles.csv};
+\node[anchor=north west,muted,font=\sffamily\small,inner sep=0pt] at (rel axis cs:0,-.225) {曲线取自共形公式，点来自每段 64 个格点的计算。};
+\nextgroupplot[ymode=log,xmin=0,xmax=4096,ymin=1e-15,ymax=2,
+ title={五比特编码器的保真度上界},xlabel={副本数 $n$},
+ ylabel={最优保真度的上界},xtick={0,1024,2048,3072,4096},
+ ytick={1,1e-3,1e-6,1e-9,1e-12,1e-15},legend pos=south west]
+\addplot[sea,very thick,domain=0:4096,samples=70] {exp(-.00778*x)};
+\addlegendentry{与共轭态比较}
+\addplot[fire,very thick,dashed,domain=0:4096,samples=70] {exp(-.00389*x)};
+\addlegendentry{与稳定子态比较}
+\node[anchor=north west,muted,font=\sffamily\small,inner sep=0pt] at (rel axis cs:0,-.225) {四方可各自对全部副本做联合酉变换。};
+\end{groupplot}
+\end{tikzpicture}
+\end{document}

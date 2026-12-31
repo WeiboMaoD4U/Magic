@@ -1,0 +1,1051 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm,top=23mm,bottom=23mm,headheight=23pt,headsep=6mm,footskip=11mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm}
+\usepackage{newtxtext,newtxmath}
+\usepackage{microtype,booktabs,tabularx,array,enumitem,titlesec,fancyhdr}
+\usepackage{xcolor,tikz,pgfplots}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\pgfplotsset{compat=1.18}
+\usepackage[font=small,labelfont={bf,sf},labelsep=quad,hypcap=false]{caption}
+\definecolor{ink}{HTML}{192F44}
+\definecolor{sea}{HTML}{006E68}
+\definecolor{fire}{HTML}{AF471F}
+\definecolor{mist}{HTML}{ECF5F3}
+\definecolor{muted}{HTML}{4C6373}
+\definecolor{grid}{HTML}{D3DFE4}
+\usepackage[colorlinks=true,linkcolor=sea,citecolor=sea,urlcolor=sea,
+ pdftitle={How much quantum magic does a holographic vacuum require?},
+ pdfsubject={Research proposal and technical derivations in quantum information and holography}]{hyperref}
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=-1
+\setcounter{secnumdepth}{1}
+\setlist{leftmargin=1.5em,itemsep=.25em,topsep=.3em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{.40em plus .08em minus .06em}
+\setlength{\emergencystretch}{1.5em}
+\setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}
+\setlength{\abovedisplayshortskip}{4pt}
+\setlength{\belowdisplayshortskip}{5pt}
+\renewcommand{\arraystretch}{1.2}
+\titleformat{\section}{\normalfont\sffamily\bfseries\Large\color{ink}}{\color{sea}\thesection}{.7em}{}
+\titleformat{\subsection}{\normalfont\sffamily\bfseries\large\color{sea}}{}{0pt}{}
+\titlespacing*{\section}{0pt}{0pt}{.45em}
+\titlespacing*{\subsection}{0pt}{.6em}{.15em}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\small\bfseries\color{ink}MAGIC \enspace\textcolor{sea}{/}\enspace HOLOGRAPHY}
+\fancyhead[R]{\sffamily\small\color{muted}\nouppercase{\leftmark}}
+\renewcommand{\sectionmark}[1]{\markboth{#1}{}}
+\renewcommand{\headrulewidth}{.35pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{grid}\leaders\hrule height \headrulewidth\hfill}}
+\fancyfoot[L]{\small\sffamily\color{muted}Research draft \quad\textbullet\quad \href{https://github.com/WeiboMaoD4U/Magic/tree/main/holography}{Source, data and checks}}
+\fancyfoot[R]{\sffamily\bfseries\color{sea}\thepage}
+\fancypagestyle{front}{\fancyhead{}\renewcommand{\headrulewidth}{0pt}}
+\newcommand{\topic}[1]{\par\noindent{\sffamily\bfseries\color{sea}#1}\enspace}
+\newcommand{\takeaway}[1]{\par\smallskip\noindent\begingroup\setlength{\fboxsep}{8pt}\colorbox{mist}{\parbox{\dimexpr\linewidth-16pt\relax}{\color{ink}#1}}\endgroup\par}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\bra}[1]{\langle#1|}
+\newcommand{\ip}[2]{\langle #1\mid #2\rangle}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\LU}{\mathrm{LU}}
+\newcommand{\flatcut}{\mathrm{flat}}
+\newcommand{\stab}{\mathrm{stab}}
+\newcommand{\SEP}{\mathrm{sep}}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\ii}{\mathrm{i}}
+\newcommand{\Dres}{\mathcal D}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\Bfun}{\mathrm{B}}
+\newcommand{\asym}{\mathrm{AdS}}
+\newcommand{\cft}{\mathrm{CFT}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\Exp}{\mathbb E}
+\newcommand{\sref}[1]{Sec.~\ref{#1}}
+\newcommand{\preprint}[1]{\href{https://arxiv.org/abs/#1}{arXiv\kern.15em#1}}
+\pgfplotsset{paper/.style={axis line style={muted!80}, tick style={muted!80},
+ tick label style={font=\footnotesize\sffamily}, label style={font=\small\sffamily},
+ grid=major,grid style={grid,line width=.3pt},tick align=outside,
+ legend style={font=\footnotesize\sffamily,draw=none,fill=white,inner sep=2pt},
+ legend cell align=left, every axis plot/.append style={line width=1.1pt}}}
+\raggedbottom
+\begin{document}
+\color{ink}
+\thispagestyle{front}
+{\sffamily\bfseries\color{sea}RESEARCH PROPOSAL \quad / \quad QUANTUM INFORMATION AND GRAVITY}
+\par\vspace{3mm}
+{\sffamily\bfseries\fontsize{26}{30}\selectfont
+How much quantum magic does\\
+a holographic vacuum require?\par}
+\vspace{1mm}
+{\large A four-party test using modular flow and the direction of energy transport}
+\par\smallskip
+\textbf{Question.}
+Does preparing one regulated holographic vacuum require quantum magic that grows at least linearly with the central charge, a measure of the size of the boundary theory?
+Magic measures departure from a class of states called stabilizer states. To remove choices of basis we allow independent unitary operations in each of four regions. We propose a test in the D1--D5 system of string theory in Sections~\ref{sec:target} and \ref{sec:d1d5}.
+\par
+A related question concerns a holographic encoder, the map from bulk states to boundary states \cite{ADH}. If we know the spectra of all reduced states and their common conjugation-invariant magic measures, can we tell which way energy flows? Fix the region labels and the boundary clock.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\sffamily\small]
+\draw[grid,line width=1pt] (0,0)--(15,0);
+\foreach \x/\lab in {0/1,3/2,6/3,9/4}{
+ \fill[ink] (\x,0) circle(1.6pt);
+ \node[below=3pt,font=\sffamily\footnotesize] at (\x,0) {\lab};}
+\foreach \x/\lab in {1.5/A,4.5/B,7.5/C}{\node[above] at (\x,0){$\lab$};}
+\draw[sea, line width=1.4pt] (0,.55)--(0,.85)--(6,.85)--(6,.55);
+\node[text=sea,above] at (3,.88) {Read the entropy of $AB$};
+\draw[fire, line width=1.4pt] (3,-.55)--(3,-.85)--(9,-.85)--(9,-.55);
+\node[text=fire,below] at (6,-.88) {Apply modular flow on $BC$};
+\node[above=3pt] at (12,0) {$D$ purifies $ABC$};
+\node[below=3pt,text=muted] at (12,0) {The full state is pure.};
+\end{tikzpicture}
+\end{center}
+
+\textbf{Method.}
+For two overlapping regions, use the logarithm of the density matrix of the second region to generate a unitary. Track the entropy of the first region as a function of this auxiliary time.
+A nonzero initial slope distinguishes a state from its conjugate. Even a curve with zero slope at the origin can give a quantitative lower bound on magic.
+
+\begin{tabularx}{\linewidth}{@{}p{.225\linewidth}X@{}}
+\toprule
+\textsf{\textbf{Setting}} & \textsf{\textbf{What can be established}}\\
+\midrule
+Finite quantum systems &
+Apply each of two conjugate encoders to half of a maximally entangled pair. The resulting Choi states have identical subsystem spectra and identical absolute Pauli expectation values. Their optimal conversion fidelity decays exponentially with copy number, even with local operations and classical communication. \\[2pt]
+Conformal boundary &
+For a specified pair of conformal coordinates, a signed response selects which coordinate carries right-moving energy. A finite-time test also applies to the vacuum. \\[2pt]
+Classical gravity &
+Identical interval lengths and zero signed slopes can occur with different matter data. Tilted intervals or later measurements can resolve specific ambiguities.\\
+\bottomrule
+\end{tabularx}
+
+\takeaway{\textbf{Research target.} Establish a lower bound proportional to the central charge on four-party magic in one regulated holographic theory. The missing step is uniform control of two nearby R\'enyi entropies along a modular flow. Section~\ref{sec:target} gives a test and its failure conditions.}
+
+\topic{Reading guide.}
+Sections~\ref{sec:defs}--\ref{sec:cost} prove the finite-dimensional bounds. Sections~\ref{sec:cft}--\ref{sec:momentum} give the holographic proposal, numerical tests and reconstruction criterion. Sections~\ref{sec:gravity}--\ref{sec:arcs} test how much matter information a spatial geometry can hide.
+
+{\small\color{muted}Working draft prepared with OpenAI Codex. The finite-dimensional statements have proofs below. The continuum application has explicit hypotheses. The calculations await independent human review.}
+
+\newpage
+\section{Which data does the encoder preserve?}\label{sec:defs}
+A pure state $\psi$ is a unit vector in a finite tensor product of $m$ labelled parties. A party can contain many qubits. For a union $X$ of parties let $\rho_X(\psi)=\Tr_{\bar X}\ket{\psi}\bra{\psi}$.
+Write $S_\alpha(X)_\psi=(1-\alpha)^{-1}\ln\Tr\rho_X^\alpha$ for the R\'enyi entropy of order $\alpha>0$, with the continuous value $S(X)_\psi=-\Tr\rho_X\ln\rho_X$ at $\alpha=1$. We use natural logarithms and the convention $0\ln0=0$.
+
+\subsection{The orientation that static data lose}
+Take the complex conjugate $\psi^*$ in a fixed product basis. For qubits choose the computational basis that defines the Pauli matrices, including the individual qubits of each party. Every reduced matrix is conjugated, so every reduced spectrum is unchanged. For a Pauli string $P\in\{I,\sigma_x,\sigma_y,\sigma_z\}^{\otimes N}$ on $N$ qubits with no overall phase, each Pauli $\sigma_y$ factor contributes a minus sign under conjugation. The expectation value is real. Thus
+\[
+ \langle P\rangle_{\psi^*}=(-1)^{N_Y(P)}\langle P\rangle_\psi ,
+ \qquad |\langle P\rangle_{\psi^*}|=|\langle P\rangle_\psi|.
+\]
+Here $N_Y(P)$ counts those factors. For example, the stabilizer R\'enyi entropy of order two on $N$ qubits is $M_2=-\ln(2^{-N}\sum_P\langle P\rangle^4)$ \cite{Leone}. It agrees for both states. The result also holds for any scalar measure invariant under conjugation, including its minimum over local bases. It leaves open measures that retain phases.
+
+\subsection{An operational comparison}
+A local unitary (LU) is a product of one unitary per party. In $n$ copies, each party can act jointly on all its copies. We group the copies this way in every expression. Use the squared overlap as the pure-state fidelity and define
+\begin{align}
+ F_n(\psi,\varphi)&=\max_{U=\otimes_i U_i}
+ \big|\bra{\psi^{\otimes n}}U\ket{\varphi^{\otimes n}}\big|^2, \nonumber\\
+ F_{\stab,n}(\psi)&=\max_{\sigma,U}
+ \big|\bra{\psi^{\otimes n}}U\ket{\sigma}\big|^2,\qquad
+ M_{\mathcal P,n}(\psi)=-\ln F_{\stab,n}(\psi). \label{eq:fid}
+\end{align}
+The partition $\mathcal P$ specifies the parties. The first line uses states with the same local dimensions. The second uses qubits. The vector $\sigma$ can be any pure stabilizer state on the full $n$-copy space, including one entangled across copies. Such a state is the unique common $+1$ eigenstate of a maximal set of independent commuting signed Pauli generators. Its projector is the uniform group sum divided by the Hilbert space dimension. A partial trace retains the subgroup supported on the retained qubits. The result is a normalized projector. We call its nonzero spectrum \emph{flat} \cite{Gott}.
+
+The quantity $M_{\mathcal P,n}$ is the minimum negative log stabilizer fidelity over local bases. The stabilizer set and the LU group are each closed under conjugation. Hence $M_{\mathcal P,n}(\psi)=M_{\mathcal P,n}(\psi^*)$ for every $n$. Tensoring two feasible choices makes $M_{\mathcal P,n}$ subadditive in $n$. Its rate $\lim_{n\to\infty}M_{\mathcal P,n}/n$ exists and equals the infimum by subadditivity.
+
+\topic{A useful control.}
+For \emph{two} parties this rate always vanishes \cite{Sierant,Viscardi}. To see the bound directly, group the Schmidt strings of $\psi^{\otimes n}$ by their letter counts. For Schmidt rank $d$ there are at most $(n+1)^d$ groups. The largest probability group has weight at least $(n+1)^{-d}$. Its strings have equal weights. Keep the largest power of two at most its size. This retains at least half the weight. The normalized restriction is LU equivalent to Bell pairs and local zeros, hence $M_{\mathcal P,n}\le d\ln(n+1)+\ln2$. Four labelled parties can have a positive rate even though this argument applies to every grouping into two.
+
+\newpage
+\section{A test with two overlapping regions}\label{sec:test}
+For another union $Y$ of parties, define the modular Hamiltonian $K_Y=-\ln\rho_Y$ on its support and set it to zero on the kernel. Implicit identity operators extend local operators to the full system. The instantaneous modular flow \cite{LiFlow} is
+\[
+ T_Y(t)\psi=e^{-\ii t K_Y(\psi)}\psi,\qquad
+ S_\alpha^\psi(t)=S_\alpha(X)_{T_Y(t)\psi}.
+\]
+Write $\rho_X(t)=\rho_X(T_Y(t)\psi)$ when the initial state is $\psi$. The real number $t$ is a dimensionless modular time. Physical time will be denoted by $T$. The generator depends on the input. This flow is a diagnostic of a known state. The same fixed linear gate need not work on two inputs. Partial trace gives $\rho_Y(U\psi)=U_Y\rho_Y(\psi)U_Y^\dagger$ for an LU, and the marginal of a product is a product. Consequently $T_Y$ commutes with LUs on the labelled parties and acts separately on tensor factors that are independent states.
+
+\subsection{From entropy response to a fidelity bound}
+The following statement concerns finite systems. It uses neither locality in space nor a gravitational dual. Let $S^\psi=S_1^\psi$.
+\par
+\takeaway{\textbf{Theorem 1.}
+If $S^\psi(t)$ and $S^\varphi(t)$ differ at any real time, then $F_n(\psi,\varphi)\le e^{-\gamma n}$ for some $\gamma>0$ and all $n\ge1$.
+If $S^\psi(t)$ is nonconstant for real $t$, then $M_{\mathcal P,n}(\psi)\ge\gamma' n$ for some $\gamma'>0$. This second bound holds against any pure reference flat across both $X$ and $Y$, even when its ranks depend on $n$.}
+\par
+For the second statement, replace the stabilizer maximum in \eqref{eq:fid} by the maximum over these references. A stabilizer is one such reference. The numerical examples use $|t|<1/2$.
+
+The signed modular commutator \cite{KimJ,Zou,Vardhan} gives an immediate test,
+\begin{equation}
+ J_\psi=\ii\langle[K_X,K_Y]\rangle_\psi,\qquad
+ \left.\frac{\dd S^\psi}{\dd t}\right|_{0}
+ =\Tr(K_X\dot\rho_X)=-\ii\langle[K_X,K_Y]\rangle_\psi=-J_\psi .
+ \label{eq:J}
+\end{equation}
+Indeed $\dot\rho=-\ii[K_Y,\rho]$ for $\rho=\ket{\psi}\bra{\psi}$. Trace preservation removes the derivative of the normalization term. If a Schmidt value vanishes, its singular value at small $t$ is $O(|t|)$ by the singular-value perturbation bound. Its probability is $O(t^2)$ and contributes $O(t^2|\ln |t||)$ to the entropy. This gives the same derivative on the support.
+
+Complex conjugation sends $T_Y(t)\psi$ to $T_Y(-t)\psi^*$, so $J_{\psi^*}=-J_\psi$. A nonzero $J_\psi$ implies both conclusions of Theorem~1 for the pair $\psi,\psi^*$. An even, nonconstant curve gives the magic bound even at $J_\psi=0$. Vanishing of the entire response for one choice of regions gives no converse.
+
+\subsection{What a preparation circuit must supply}
+Consider a unitary Clifford circuit, whose conjugation sends each Pauli string to a Pauli string up to a sign. Give it a pure state of $k$ arbitrary qubits and a stabilizer on the other qubits. Allow a final LU. Expanding the $k$ qubits in a computational basis gives at most $2^k$ orthonormal stabilizer vectors before the final LU. Cauchy--Schwarz bounds the squared overlap with $\psi^{\otimes n}$ by $2^k F_{\stab,n}(\psi)$. A fidelity at least $f>0$ therefore requires $k\ln2\ge M_{\mathcal P,n}+\ln f$. This counts resources in the combined preparation, including the logical input.
+
+\newpage
+\section{Why the bound is exponential}\label{sec:proof}
+\subsection{Step 1. Bound the overlap at a real modular time}
+Take two unit vectors $\xi,\zeta$. Their Schmidt probabilities across $X$ are $p_i,q_i$, in decreasing order with zero padding. View their coefficients as matrices. The trace inequality for singular values and H\"older's inequality give, for $0<\tau<1$,
+\begin{align}
+ |\ip{\xi}{\zeta}|
+ &\le\sum_i\sqrt{p_iq_i}
+ \le \Big(\sum_i p_i^{1/(1-\tau)}\Big)^{(1-\tau)/2}
+      \Big(\sum_i q_i^{1/(1+\tau)}\Big)^{(1+\tau)/2}\nonumber\\
+ &=\exp\left[-\frac{\tau}{2}
+   \left(S_{\alpha_+}(X)_\xi-S_{\alpha_-}(X)_\zeta\right)\right],
+ \qquad \alpha_\pm=\frac1{1\mp\tau} . \label{eq:holder}
+\end{align}
+The conjugate H\"older exponents are $2/(1-\tau)$ and $2/(1+\tau)$. We can exchange the vectors so that the higher entropy is first. For a positive von Neumann entropy gap, continuity gives a positive gap in \eqref{eq:holder} when $\tau$ is small enough. We will apply this step to states after the flow.
+
+\subsection{Step 2. Extend a simultaneous flow to complex time}
+Use the positive Schmidt amplitudes $r_i,s_j$ of $\xi,\zeta$ across $Y$, with Schmidt vectors $a_i,b_i$ and $c_j,d_j$ on the two sides. For real $t$, let $f(t)=\ip{T_Y(t)\xi}{T_Y(t)\zeta}$. Its analytic extension is a finite sum,
+\[
+ f(z)=\sum_{i,j}r_i^{1-2\ii z}s_j^{1+2\ii z}\ip{a_i}{c_j}\ip{b_i}{d_j}.
+\]
+Set $W_{ij}=|\ip{a_i}{c_j}\ip{b_i}{d_j}|$. Cauchy--Schwarz and orthonormality give row and column sums at most one. For $y=\operatorname{Im}z$ with $|y|\le1/2$, the weighted arithmetic--geometric mean inequality yields
+\[
+ |f(z)|\le\sum_{i,j}W_{ij}
+       \big[(1/2+y)r_i^2+(1/2-y)s_j^2\big]\le1 .
+\]
+The bound is independent of all dimensions. In particular it holds for joint operations on many copies, even if some Schmidt probabilities are zero.
+
+\subsection{Step 3. Transfer the real-time bound to the origin}
+Suppose $|f(t)|\le e^{-B}$ on $[a,b]$ with $0<a<b<1/2$ and $B>0$. Reflection $z\mapsto-z$ handles a negative interval. The maximum principle gives
+\begin{equation}
+ |f(0)|\le e^{-B\omega(a/b)},\qquad
+ \omega(u)=1-\frac4\pi\arctan\sqrt{u}. \label{eq:slit}
+\end{equation}
+Here is the weight explicitly. Cut the disk $|z|<b$ along $[a,b)$. Set $w=z/b$, $u=a/b$, and $\lambda=(w-u)/(1-uw)$. This maps the cut to $[0,1)$ and sends $z=0$ to $-u$. Take the square root with argument of $\lambda$ in $(0,2\pi)$. The image is the upper half unit disk. The map $q=(1+\sqrt{\lambda})/(1-\sqrt{\lambda})$ sends it to the first quadrant. The cut goes to the positive real axis and the outer circle to the positive imaginary axis. The harmonic function $1-2\arg(q)/\pi$ is one on the cut, zero on the circle and $\omega(u)$ at the image of zero. Multiply it by $-B$ to majorize the subharmonic function $\ln|f|$ by its boundary bounds. The finite corner points have zero harmonic measure. This proves \eqref{eq:slit}.
+
+\newpage
+\section{Rates from two entropy curves}\label{sec:rates}
+\subsection{Proof of Theorem 1}
+For arbitrary finite $0<a<b$, the map $r(t)=\tanh(\pi t/2)$ sends the open horizontal strip $|\operatorname{Im}t|<1/2$ to the unit disk. Apply the same disk argument to $f((2/\pi)\operatorname{artanh}w)$ on $|w|<r(b)$ to obtain the weight $\omega(r(a)/r(b))>0$. Define the positive transfer weight
+\[
+ \Omega(a,b)=
+ \begin{cases}
+ \omega(a/b) & b<1/2,\\
+ \omega\big(r(a)/r(b)\big) & b\ge1/2 .
+ \end{cases}
+\]
+If the two entropy curves differ, choose a closed interval away from zero on which the difference has a fixed sign and is bounded away from zero. Reflect the interval if necessary. Write its positive distances from zero as $[a,b]$. In the following formulas, use the corresponding sign of time. Order the two states with the larger entropy first. Joint continuity of the finite spectra and $S_\alpha$ near $\alpha=1$ on the compact interval gives a common $\tau>0$ such that
+\[
+ g=\inf_{t\ \mathrm{in\ the\ interval}}
+ \big[S_{\alpha_+}^{\psi}(t)-S_{\alpha_-}^{\varphi}(t)\big]>0.
+\]
+Take $\xi=\psi^{\otimes n}$, $\zeta=U\varphi^{\otimes n}$ in the strip argument. The flow respects both products and LUs. Entropy adds across copies, so \eqref{eq:holder} gives $|f(t)|\le e^{-n\tau g/2}$ on the interval. Equation~\eqref{eq:slit} and squaring give
+\[
+ F_n(\psi,\varphi)\le\exp[-n\tau g\,\Omega(a,b)] .
+\]
+This holds uniformly in $U$. A difference at $t=0$ alone also suffices by continuity.
+
+For one nonconstant curve choose two such intervals $I_{\rm hi},I_{\rm lo}$ with
+\begin{equation}
+ g=\inf_{I_{\rm hi}}S_{\alpha_+}^\psi(t)
+       -\sup_{I_{\rm lo}}S_{\alpha_-}^\psi(t)>0,\qquad
+ \omega_*=\min_{I=I_{\rm hi},I_{\rm lo}}\Omega
+ \left(\min_{t\in I}|t|,\max_{t\in I}|t|\right).
+ \label{eq:gap}
+\end{equation}
+Let $\zeta$ be any pure reference flat across $X$ and $Y$, with nonzero ranks $R_X,R_Y$. Then $T_Y(t)\zeta=e^{-\ii t\ln R_Y}\zeta$ and every entropy across $X$ equals $\ln R_X$. Put the number $\ln R_X/n$ on the real line. If it lies at or below the midpoint between the two values in \eqref{eq:gap}, the high interval gives gap at least $ng/2$. Otherwise the low interval gives that gap after exchanging the two states. Thus
+\begin{equation}
+ M_{\mathcal P,n}(\psi)\ge \tfrac12 n\tau\,\omega_*\,g .
+ \label{eq:flat}
+\end{equation}
+All choices of rank and local basis obey the same bound. This finishes the proof. \hfill$\square$
+
+\subsection{A sharper bound for time reversal}
+For $0<a<b<1/2$, suppose $\varphi=\psi^*$ and
+$g=\inf_{t\in[a,b]}[S_{\alpha_+}^{\psi}(-t)-S_{\alpha_-}^{\psi}(t)]>0$.
+The product $f(z)f(-z)$ is even and defines an analytic function of $z^2$, bounded by one on $|z^2|\le b^2$. For the conjugate pair, applying \eqref{eq:holder} at both signs gives $|f(t)f(-t)|\le e^{-n\tau g}$. For a flat reference, the two exponents contain $+\ln R_X$ and $-\ln R_X$. They cancel, giving $|f(t)f(-t)|\le e^{-n\tau g/2}$. The proof of \eqref{eq:slit} in the squared variable gives
+\begin{equation}
+ -\ln F_n(\psi,\psi^*)\ge n\Gamma,\qquad
+ M_{\mathcal P,n}(\psi)\ge n\Gamma/2,\qquad
+ \Gamma=\tau g\,\omega((a/b)^2). \label{eq:even}
+\end{equation}
+Indeed the modulus of the product at zero is already the squared overlap. The inequalities concern achievable fidelities. They do not assume that the optimum for one copy remains optimal for several copies.
+
+\newpage
+\section{An encoder with two opposite responses}\label{sec:choi}
+Use the parties $A,B,C,D$ of dimensions $2,2,2,4$. Let $X=AB$ and $Y=BC$. Denote the one-qubit Pauli matrices by $\sigma_x,\sigma_y,\sigma_z$. For a sign $\epsilon=\pm1$ and input bits $a,d$, define the isometry
+\[
+ \ket{m_\epsilon}=\frac{5\ket0+(2+\ii\epsilon)\ket1}{\sqrt{30}},\qquad
+ V_\epsilon\ket{ad}=\ket a_A\otimes
+ \big(\sigma_z^a\sigma_x^d\ket{m_\epsilon}\big)_B\otimes\ket d_C .
+\]
+The two recorded bits make the outputs orthonormal. Apply the isometry to half of a maximally entangled pair of four-level systems. The resulting normalized Choi state is
+$\ket{\psi_\epsilon}=\tfrac12\sum_{a,d=0}^1 V_\epsilon\ket{ad}\otimes\ket{ad}_D$.
+The two states are conjugates. Each individual party is maximally mixed, since the input labels are uniform and the four Pauli operations average the state of $B$ to $I/2$.
+
+\subsection{Where the sign lives}
+Suppress identity factors and put $P_0=\sigma_z^A\sigma_x^B$, $Q_0=\sigma_z^B\sigma_z^C$, $R_0=\sigma_z^A\sigma_y^B\sigma_z^C$. The Bloch vector of $m_\epsilon$ is $(2,\epsilon,2)/3$. Tracing the labels in $D$ and expanding each conditional Pauli rotation gives
+\[
+ \rho_{ABC}=\tfrac18[I+\tfrac23(P_0+Q_0)+\tfrac{\epsilon}{3}R_0],
+ \qquad P_0Q_0=-\ii R_0.
+\]
+Each two-qubit output marginal is the same for both signs. The modular Hamiltonians $K_{AB}$ and $K_{BC}$ have traceless parts $-(\ln5)P_0/2$ and $-(\ln5)Q_0/2$, since the eigenvalue ratio is five. Equation~\eqref{eq:J} gives $J_{\psi_\epsilon}=\epsilon\ln^2(5)/6$. The preparation uses two Bell pairs and controlled Pauli gates on $m_\epsilon$. These gates are Clifford. Consequently $M_2(\psi_\epsilon)=M_2(m_\epsilon)=\ln(27/19)$ by the Pauli fourth moments.
+
+\subsection{A bound with no fitted parameters}
+The flow rotates $P_0$ into $P_0\cos\theta-R_0\sin\theta$ with $\theta=t\ln5$. It rotates $R_0$ into $R_0\cos\theta+P_0\sin\theta$. Tracing $C$ gives eigenvalues $(1\pm r_\epsilon(t))/4$, each twice, where
+\[
+ r_\epsilon(t)=(2\cos\theta+\epsilon\sin\theta)/3,\quad
+ H_\alpha(r)=\ln2+\frac{\ln[((1+r)/2)^\alpha+((1-r)/2)^\alpha]}{1-\alpha}.
+\]
+Here $H_\alpha$ is the entropy of those four probabilities. It decreases with $r\in[0,1]$. On $[a,b]=[0.24,0.48]$, $r_-$ is positive and decreasing while $r_+$ is positive and concave. Set $\tau=1/4$. A lower bound on the gap in \eqref{eq:even} is
+\[
+ H_{4/3}(r_-(a))-H_{4/5}(\min\{r_+(a),r_+(b)\})>0.07596 .
+\]
+Using the unrounded expression yields $\Gamma\ge0.0077804$. Thus for every $n$,
+\begin{equation}
+ F_n(\psi_+,\psi_-)\le e^{-0.00778n},\qquad
+ M_{\mathcal P,n}(\psi_\pm)\ge0.00389n. \label{eq:choirate}
+\end{equation}
+For $n=4096$ the unrounded bounds on $F_n$ and $F_{\stab,n}$ are approximately $1.44\times10^{-14}$ and $1.20\times10^{-7}$. These are upper bounds on optimized fidelities.
+
+\topic{Zero-slope control.}
+Replace $m_\epsilon$ by $\cos(\pi/8)\ket0+\sin(\pi/8)\ket1$. With $x=1/\sqrt2$ the polarization is $r(t)=x\cos[t\ln((1+x)/(1-x))]$. It decreases on $[0,0.48]$. Now $J=0$ while \eqref{eq:gap} on $[0.24,0.48]$ and $[0.06,0.12]$ with $\tau=0.05$ gives $g>0.01958$ from the inner endpoints. Equation~\eqref{eq:flat} gives $M_{\mathcal P,n}>0.00010n$.
+
+\newpage
+\section{Can classical messages restore the sign?}\label{sec:comm}
+A separable channel $\mathcal E$ has product Kraus operators $E_j=\bigotimes_{i=1}^m E_{ji}$ with $\sum_j E_j^\dagger E_j=I$. Such channels include protocols with local operations and classical communication (LOCC) \cite{Chitambar}. We study approximate conversion, which complements exact and probabilistic conversion criteria \cite{Bennett,Jensen}. A protocol here is deterministic, with its fidelity averaged over all outcomes. Each party can add private ancillas and discard systems. No extra shared entanglement is supplied. Write $F_{\SEP,n}$ for the supremum of the average target fidelity over these separable channels.
+
+\takeaway{\textbf{Theorem 2.}
+Let source $\varphi$ and target $\psi$ have the same local dimensions and the same single-party entropies for every party. If $F_n(\psi,\varphi)\le e^{-\gamma n}$ with $\gamma>0$, the optimal separable-channel fidelity from $\varphi^{\otimes n}$ to $\psi^{\otimes n}$ decreases exponentially. The conversion rate at nonvanishing fidelity is strictly below one.}
+
+\topic{Proof.}
+Write $s_i$ for the common entropy at party $i$. Fix $0<\delta<\gamma/(4m)$. Project each source party onto the span of eigenstrings of its $n$-copy reduced state with probabilities in $[e^{-n(s_i+\delta)},e^{-n(s_i-\delta)}]$. Write $\Pi_i$ for this projector, $r_i$ for its rank, and $\Pi=\otimes_i\Pi_i$. The negative log of a nonzero eigenvalue is a bounded random variable on the single-copy spectrum. The exponential tail bound for the sample mean \cite{Hoeffding} gives omitted weight $O(e^{-c_\delta n})$ for some $c_\delta>0$. The commuting projectors give the same order for total omitted weight. We have $1\le r_i\le e^{n(s_i+\delta)}$ for sufficiently large $n$. The target spectra obey the same tail bound.
+
+Set $A_{ji}=E_{ji}\Pi_i$ and $d_{ji}=\|A_{ji}\|_2/\sqrt{r_i}$, with $\|\cdot\|_2$ the Hilbert--Schmidt norm. Taking the trace of $\Pi\sum_j E_j^\dagger E_j\Pi=\Pi$ gives $\sum_j\prod_i d_{ji}^2=1$. Set $L_0=e^{2n\delta}$. For each $j,i$ remove the output singular directions of $A_{ji}$ with singular values greater than $L_0 d_{ji}$. Their number is at most $r_i/L_0^2$ by the sum of squares. The target weight on any such subspace is bounded by
+\[
+ O(e^{-c_\delta n})+(r_i/L_0^2)e^{-n(s_i-\delta)}
+ \le O(e^{-c_\delta n})+e^{-2n\delta}.
+\]
+Let $P_j$ project onto the product of the retained output spaces. Hence $\|(I-P_j)\psi^{\otimes n}\|$ is exponentially small uniformly in $\mathcal E$ and $j$. The retained operator $P_jE_j\Pi$ is a product of matrices of operator norms at most $L_0d_{ji}$. A square contraction is a convex combination of unitaries by singular-value decomposition and averaging diagonal signs. This bounds each retained amplitude by $L_0^m(\prod_i d_{ji})\sqrt{F_n}$.
+
+The square root of the output fidelity is the Euclidean norm over $j$ of the amplitudes $\bra{\psi^{\otimes n}}E_j\ket{\varphi^{\otimes n}}$. For the omitted input use completeness. For the removed outputs use Cauchy--Schwarz and $\sum_j\|E_j\Pi\varphi^{\otimes n}\|^2\le1$. The triangle inequality gives
+\[
+ \sqrt{F_{\SEP,n}}\le \|(I-\Pi)\varphi^{\otimes n}\|
+ +\sup_{\mathcal E,j}\|(I-P_j)\psi^{\otimes n}\|+L_0^m\sqrt{F_n}.
+\]
+Each term decays exponentially. If an output has $k<n$ target copies, append $n-k$ product states of fixed squared overlap $p\in(0,1)$ with the target. Its fidelity is multiplied by $p^{n-k}$. A rate $k/n$ sufficiently close to one would contradict exponential decay. Extra copies for $k>n$ can be discarded. \hfill$\square$
+
+\newpage
+\section{What the encoder example rules out}\label{sec:cost}
+For \sref{sec:choi} the four target marginals are exactly maximally mixed. We can take $\Pi=I$ without any omitted weight. For an arbitrary threshold $L_0\ge1$ the total removed weight is at most $4/L_0^2$. Using $L_0=F_n^{-1/10}$ in the last bound gives
+\begin{equation}
+ \sqrt{F_{\SEP,n}}\le 2/L_0+L_0^4\sqrt{F_n}
+ =3F_n^{1/10},\qquad
+ F_{\SEP,n}\le \min\{1,9e^{-0.00778n/5}\}. \label{eq:sep}
+\end{equation}
+The fidelity $F_n$ is positive because products of local unitaries span the full matrix algebra. Equation~\eqref{eq:sep} holds in either direction. In particular, a protocol with a heralded success flag has exponentially small probability of high-fidelity conversion at unit rate.
+
+\subsection{A lower bound on quantum communication}
+Suppose the parties can also transmit $q$ qubits on prescribed links with arbitrary free classical messages. Teleportation \cite{Teleport} replaces these transmissions by $q$ Bell pairs. On each link the Bell projector is at most twice the separable mixture $(\ket{00}\bra{00}+\ket{11}\bra{11})/2$ in positive-operator order. Tensor the inequalities, apply the protocol and test against the target projector. The mixture is free to prepare by classical coordination. The fidelity is thus at most $2^q F_{\SEP,n}$. For any fixed fidelity threshold in $(0,1)$, \eqref{eq:sep} requires
+\[
+ q\ \ge\ \frac{0.00778}{5\ln2}\,n-O(1).
+\]
+Write $F_{n\to k,q}$ for the optimal average fidelity of converting $n$ source copies to $k$ targets with these $q$ qubits and free classical messages. Each fixed-label term $V_\epsilon\ket{ad}\otimes\ket{ad}_D$ is a product across the four parties with squared target overlap $1/4$. Appending $n-k$ such states to a $k$-copy output gives
+\[
+ F_{n\to k,q}\le\min\{1,9\,2^q4^{n-k}e^{-0.00778n/5}\},\qquad k\le n .
+\]
+Thus at $q=0$ and nonvanishing fidelity the asymptotic rate is at most $1-0.00778/(5\ln4)<0.99888$. This cost concerns distributed conversion of known states.
+
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[paper,width=.83\linewidth,height=6.1cm,ymode=log,
+ xlabel={Number of copies $n$},ylabel={Upper bound on fidelity},
+ xmin=0,xmax=4096,ymin=1e-15,ymax=2,xtick={0,1024,2048,3072,4096},
+ ytick={1e0,1e-3,1e-6,1e-9,1e-12,1e-15},
+ xticklabel style={/pgf/number format/1000 sep={}},
+ legend pos=south west]
+\addplot[sea,mark=*,mark size=1.7pt,restrict x to domain=8:4096]
+ table[x=n,y=pair_bound,col sep=comma]{data/rates.csv};
+\addlegendentry{Conjugate, local unitaries}
+\addplot[fire,mark=square*,mark size=1.5pt,restrict x to domain=8:4096]
+ table[x=n,y=flat_bound,col sep=comma]{data/rates.csv};
+\addlegendentry{Flat reference, local unitaries}
+\addplot[ink,dashed,domain=0:4096,samples=140] {min(1,9*exp(-0.00778*x/5))};
+\addlegendentry{Conjugate, separable channels}
+\end{axis}
+\end{tikzpicture}
+\captionof{figure}{Upper bounds for the five-qubit Choi state. Points evaluate \eqref{eq:even} at powers of two. The dashed line is the weaker bound \eqref{eq:sep} for a larger class of operations. No many-copy optimization enters the plot.}
+\end{center}
+
+\topic{Connection to holography.}
+An encoding isometry has a Choi state once the logical input basis and the reference are specified. The preceding bounds then apply to that state. A modular response of a particular encoded input instead constrains its full preparation. Distinguishing these two experiments is essential when the logical input can already carry magic \cite{CaoCode}. The five-qubit isometry illustrates the distinction without assuming a gravity dual.
+
+\newpage
+\section{Intervals in a conformal field theory}\label{sec:cft}
+Consider a parity-symmetric two-dimensional conformal field theory (CFT) on a line. The left and right central charges are each $c$. At physical time $T=0$ take $x_1<x_2<x_3<x_4$ and the adjacent regions $A,B,C$ between them, with the rest of a purification in $D$. Our conventions are $X=AB$, $Y=BC$, and increasing coordinates $f_L(x+T)$ and $f_R(x-T)$. We work with one ordered branch of each map. The vacuum uses $f_L=f_R=x$. The thermal line with chiral inverse temperatures $\beta_\lambda$ uses $f_\lambda(x)=\exp(2\pi x/\beta_\lambda)$, $\lambda=L,R$.
+
+\subsection{Two assumptions that can be checked separately}
+Write $S_{ij}$ for the von Neumann entropy between endpoints $i,j$. Use the single-interval conformal expression \cite{CC,Sheikh} at the order retained,
+\begin{equation}
+ D_{ij}=\exp(6S_{ij}/c)
+   =w_i w_j\prod_{\lambda=L,R}(f_{\lambda j}-f_{\lambda i}),\qquad i<j .
+ \label{eq:D}
+\end{equation}
+Here $f_{\lambda i}=f_\lambda(x_i)$ and $w_i>0$ contains the inverse cutoff and the inverse square root of the product of the two derivatives. A fixed entropy constant can also be split between the endpoints. Define
+\[
+ \eta_\lambda=\frac{(f_{\lambda 2}-f_{\lambda 1})(f_{\lambda 4}-f_{\lambda 3})}
+ {(f_{\lambda 3}-f_{\lambda 1})(f_{\lambda 4}-f_{\lambda 2})},\qquad 0<\eta_\lambda<1 .
+\]
+In addition, assume geometric modular flow on $Y$ with local conformal transport of the endpoint regulator \cite{Zou,ChenFlow,Caminiti}. In one chiral coordinate set $y_i=f_{\lambda i}$ and $\xi=(y_3-y_2)/(y_4-y_3)$. The interior endpoint moves by $\xi\mapsto e^{2s}\xi$, where $s=\pi t$ on the left and $s=-\pi t$ on the right. The exterior endpoint 1 is fixed. This is extra dynamical input. Equation~\eqref{eq:D} alone gives no modular flow.
+
+\subsection{Finite response and sign}
+The inverse map gives $y'_3=(y_2+y_4 e^{2s}\xi)/(1+e^{2s}\xi)$, with Jacobian
+$\partial y'_3/\partial y_3=e^{2s}(1+\xi)^2/(1+e^{2s}\xi)^2$.
+Dividing the new endpoint separation by the square root of the Jacobian gives
+\[
+ \frac{y'_3-y_1}{(y_3-y_1)\sqrt{\partial y'_3/\partial y_3}}
+ =\frac{(y_2-y_1)e^{-s}+(y_4-y_1)\xi e^s}{(y_3-y_1)(1+\xi)}
+ =\eta_\lambda e^{-s}+(1-\eta_\lambda)e^s .
+\]
+For the von Neumann entropy the two factors therefore give
+\begin{align}
+ \frac{6}{c}\big[S^\psi(t)-S^\psi(0)\big]
+ &=\ln\!\big[(\cosh\pi t+(1-2\eta_L)\sinh\pi t)
+             (\cosh\pi t-(1-2\eta_R)\sinh\pi t)\big],\label{eq:flow}\\
+ j:=\frac{3J_\psi}{\pi c}&=\eta_L-\eta_R .\label{eq:j}
+\end{align}
+The second line follows by differentiation and \eqref{eq:J}, with the sign of Ref.~\cite{Zou}. For a R\'enyi two-point function of branch-point twist fields with this transport, the shift is $(1+1/\alpha)/2$ times the von Neumann shift \cite{CC}. This statement assumes the single-interval replica transformation and its continuation to the stated real order. Replica copies are a device for calculating entropy moments of one state. The $n$ copies in the conversion theorems are physical inputs to a protocol. The next test can use measured R\'enyi entropies directly.
+
+\newpage
+\section{The proposed holographic experiment}\label{sec:target}
+For the vacuum on the line, take equal spacings $h$. Equation~\eqref{eq:flow} uses $\eta_L=\eta_R=1/4$ and gives a positive even response,
+\begin{equation}
+ \frac{S^\psi(t)-S^\psi(0)}{c}
+   =\frac16\ln[1+\tfrac34\sinh^2(\pi t)] .
+ \label{eq:vac}
+\end{equation}
+There is no matter excitation and $J=0$. The effect comes from how the two cuts act on the same degrees of freedom. The conformal formula refers to the scaling regime. The overlap theorem applies directly to finite tensor products.
+
+\subsection{A single-theory test at large central charge}
+Choose a family of regulated CFTs with a semiclassical three-dimensional anti-de Sitter (AdS) description. Fix $h$ relative to the short-distance cutoff, choose a much larger system and keep the four parties fixed. Use a specified qubit encoding for each party. Compare one state per theory as $c$ increases. The following target concerns this sequence.
+\takeaway{\textbf{Conjecture.}
+For a vacuum sequence with one connected semiclassical bulk and a controlled local regulator, the optimized four-party quantity satisfies
+$\liminf_{c\to\infty}M_{\mathcal P,1}(\psi_c)/c>0$.
+The concrete first test uses $I_{\rm lo}=[0.04,0.06]$ and $I_{\rm hi}=[0.30,0.45]$. Section~\ref{sec:d1d5} specifies a candidate sequence and the scale ratios.}
+
+\textbf{A sufficient condition.}
+Define $g_c$ from \eqref{eq:gap} with the regulated entropies, including all additive terms. If a single $\tau>0$ gives $\liminf g_c/c>0$, Eq.~\eqref{eq:flat} at $n=1$ proves the conjecture for that sequence. One way to check the condition is to measure a von Neumann gap at least $\delta c$ between the intervals, $\delta>0$, and to bound
+\[
+ \frac{\partial^2}{\partial u^2}\ln\Tr[\rho_X(t)^{1+u}]
+ =\operatorname{Var}_{\rho_X(t)^{1+u}/\Tr\rho_X(t)^{1+u}}(\ln\rho_X(t))
+ \le C_0 c
+\]
+on the support, uniformly for $|u|\le u_0<1$, $u_0>0$. Taylor's formula about $u=0$ bounds $|S_{1+u}^\psi(t)-S^\psi(t)|$ by $C_0 c|u|/2$. Choose $\tau/(1-\tau)\le u_0$. Then $g_c/c\ge\delta-C_0\tau/(1-\tau^2)$, which is positive for sufficiently small fixed $\tau$.
+
+\textbf{Why the cutoff matters.}
+At equal times, endpoint factors cancel from \eqref{eq:flow}. In \eqref{eq:gap} the orders differ. For example, the vacuum term $(c/6)(1+1/\alpha)\ln(2h/\varepsilon)$ contributes $-c\tau\ln(2h/\varepsilon)/3$ to $g_c$ at cutoff $\varepsilon$. Removing this term by hand would invalidate the fidelity bound. A uniform estimate as $\varepsilon\to0$ needs a separate argument. A vanishing lower bound would leave the conjecture open.
+
+\textbf{Disconfirming observation.}
+An explicit family prepared with $o(c)$ arbitrary input qubits, a Clifford unitary and a final LU, with fidelity bounded below, would violate the conjecture by \sref{sec:test}. Tensoring independent chains increases the total central charge but gives many stress tensors. That construction serves as a control only. In gravity the corresponding calculation must control replica saddles on both sides of order one, including the change in saddle under modular flow \cite{LM,CaoBack}.
+
+\newpage
+\section{A quantitative target in the D1--D5 theory}\label{sec:d1d5}
+A candidate is the Neveu--Schwarz vacuum (antiperiodic spatial fermions) of the CFT of a bound state of $N_1$ D1-branes and $N_5$ D5-branes in type IIB string theory on a four-torus \cite{D1D5}. Here $c=6N_1N_5$. Take $N_1=N_5$ large and choose couplings in the regime with a weakly curved gravitational description. The free orbifold point, where copies of a theory are identified under permutations, provides a separate control. The two regimes can have different cutoff corrections.
+
+\subsection{A calculation to try to falsify}
+Put the vacuum on a circle of circumference $64h$, take $A,B,C$ of length $h$ and let $D$ be the complement. Set $h/\varepsilon=128$ initially. Use the same Hilbert space factorization for both cuts and every modular time. Fix $\tau=0.02$, so $\alpha_+=50/49$ and $\alpha_-=50/51$. The circle vacuum formula replaces each separation by its chord. Under geometric flow the ideal prediction per unit central charge is
+\begin{align*}
+ \eta&=[4\cos^2(\pi/64)]^{-1},\qquad
+ H_0=2\ln\left[\frac{64h}{\pi\varepsilon}\sin(2\pi/64)\right],\\
+ L(t)&=\ln[1+4\eta(1-\eta)\sinh^2(\pi t)],\qquad
+ s_\alpha^{\rm id}(t)=\frac{1+1/\alpha}{12}[H_0+L(t)].
+\end{align*}
+An order-dependent entropy constant and all regulator effects are assigned to the remainder, including any effect of the Hilbert space truncation. The ideal expression increases for positive $t$. The predicted gap per $c$ between the two intervals of \sref{sec:target} is therefore
+\[
+ g_{\rm id}=s_{\alpha_+}^{\rm id}(0.30)-s_{\alpha_-}^{\rm id}(0.06)
+ =0.0635730\ldots .
+\]
+\textbf{A pass condition.} If the actual entropy per $c$ at order $\alpha_+$ is at most $0.02$ below its ideal value anywhere on $I_{\rm hi}$ and that at $\alpha_-$ is at most $0.02$ above its ideal value anywhere on $I_{\rm lo}$, then $g_c/c>0.02357$. The weight is $\omega(2/3)$ on both intervals. Equation~\eqref{eq:flat} then gives $M_{\mathcal P,1}/c>3.02\times10^{-5}$.
+This number is a conditional threshold. The bounds on the remainders are research goals.
+
+\subsection{How to control the error}
+\begin{enumerate}
+ \item Choose one common regulated state. For example, test a path integral with collars of fixed proper width at the four endpoints and specified boundary conditions \cite{Cardy,Hung}. Specify the map into four Hilbert spaces, increase the local energy cutoffs and embed the retained basis states into qubits. Keep the state and the endpoint conventions fixed when changing the cut.
+ \item Compute the two moments $\Tr\rho_X(t)^{50/49}$ and $\Tr\rho_X(t)^{50/51}$. Bound truncation errors on the low-probability tail, especially below order one. In gravity, check which replica saddle dominates on each interval and whether its continuation gives these real moments.
+ \item Repeat at several charges and scale ratios. A finite grid needs a bound between samples. A stable finite-size fit motivates a uniform bound and cannot replace one.
+\end{enumerate}
+
+For a cutoff scan the ideal gap has the form $A_0-B_0\tau$, where $A_0=[L(0.30)-L(0.06)]/6$ and $B_0=[2H_0+L(0.30)+L(0.06)]/12$. Even with the same combined allowance $e=0.04$ at all tested orders, optimizing the bound over $\tau$ gives $\omega(2/3)(A_0-e)^2/(8B_0)$ when the optimum is interior. It weakens as $1/\ln(h/\varepsilon)$. The calculation isolates the ultraviolet obstacle.
+
+\newpage
+\section{A boundary calculation with no gravity input}\label{sec:lattice}
+A number-conserving Gaussian fermion state is fixed by $C_{ij}=\langle c_j^\dagger c_i\rangle$ for annihilation operators $c_i$. Use a chain of unit spacing with dispersion $-\cos k$ and unit Fermi velocity. Each block contains $h$ sites. At half filling the infinite-chain vacuum has $C_{ij}=\sin[\pi(i-j)/2]/[\pi(i-j)]$ with diagonal $1/2$. For a state carrying energy current take occupation
+\[
+ n(k)=\frac{1}{1+\exp[-h(3-\sin k)\cos k]} .
+\]
+The left and right Fermi points have inverse temperatures $4h,2h$. Holding these ratios fixed defines the scaling test. We Fourier transform $n(k)$ on a uniform grid.
+
+\subsection{Compute the response from the density matrix}
+Restrict $C$ to $Y$ and diagonalize $C_Y=V\operatorname{diag}(\lambda_i)V^\dagger$. Each normal mode has probabilities $1-\lambda_i,\lambda_i$ \cite{Peschel}. Its one-body modular Hamiltonian is $\ln[(1-\lambda_i)/\lambda_i]$. Up to a scalar phase the flow acts by the one-body unitary
+\[
+ U_Y(t)=V\operatorname{diag}\big(e^{\ii t\ln[\lambda_i/(1-\lambda_i)]}\big)V^\dagger.
+\]
+The $AA$ and $BB$ blocks are unchanged. The new $AB$ cross block consists of the $B$ columns of $C_{A,Y}U_Y(t)^\dagger$. If $p_i(t)$ are eigenvalues of the resulting $C_X(t)$, the R\'enyi entropy is
+$\sum_i\ln[p_i(t)^\alpha+(1-p_i(t))^\alpha]/(1-\alpha)$ with the continuous limit at one. All cuts used here are contiguous in the ordered occupation basis.
+
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[paper,width=.84\linewidth,height=6.4cm,xmin=-.5,xmax=.5,
+ ymin=-.028,ymax=.31,xlabel={Modular time $t$},ylabel={Entropy change in nats},
+ legend style={at={(0.50,0.98)},anchor=north},xtick={-.48,-.24,0,.24,.48}]
+\addplot[sea,smooth] table[x=time,y=vacuum_cft,col sep=comma]{data/profiles.csv};
+\addlegendentry{Vacuum prediction}
+\addplot[fire,smooth] table[x=time,y=boost_cft,col sep=comma]{data/profiles.csv};
+\addlegendentry{Current prediction}
+\addplot[sea,only marks,mark=o,mark size=2pt] table[x=time,y=vacuum,col sep=comma]{data/profiles.csv};
+\addlegendentry{Vacuum chain}
+\addplot[fire,only marks,mark=square,mark size=1.9pt] table[x=time,y=boost,col sep=comma]{data/profiles.csv};
+\addlegendentry{Current chain}
+\end{axis}
+\end{tikzpicture}
+\captionof{figure}{Three blocks of $h=64$ sites. Curves interpolate the conformal values \eqref{eq:flow} at the plotted times. Symbols come from the lattice calculation. The initial slope vanishes for the vacuum. The current state has negative initial slope in our convention.}
+\end{center}
+
+At $h=256$ the largest absolute shift error across $t=0,\pm0.24,\pm0.48$, both states and the three orders $1,1/0.98,1/1.02$ is $1.31\times10^{-6}$ to three significant figures. The lattice has $c=1$. This agreement tests the response formula in a boundary model. It supplies no large-$c$ evidence for sparsity of the low-energy spectrum.
+
+\newpage
+\section{What finite sampling can establish}\label{sec:sampling}
+The ideal response in \eqref{eq:vac} is monotone for $t>0$. A lattice calculation must allow for extrema between grid points. The following estimate provides a conservative allowance.
+
+\subsection{Covering both intervals}
+Represent the pure state at time $t$ by a coefficient matrix $B(t)$ across $X$. It has at most $d_X=2^{2h}$ nonzero singular values. The Schatten $p$-norm $\|\cdot\|_p$ is their $\ell_p$ norm. With $p=2\alpha$ we have $S_\alpha^\psi(t)=[2\alpha/(1-\alpha)]\ln\|B(t)\|_{2\alpha}$. For the two orders in \eqref{eq:holder}, $p>1$ and $|2\alpha/(1-\alpha)|=2/\tau$. Since $\|B\|_2=1$, norm comparison gives
+\[
+ \|B\|_p\ge d_X^{\min(1/p-1/2,0)},\qquad
+ \|\dot B\|_p\le d_X^{\max(1/p-1/2,0)}\|\dot B\|_2.
+\]
+Remove the overall phase generated by $\langle K_Y\rangle$. The speed $\|\dot B\|_2$ then equals the standard deviation of $K_Y$, which is constant along the flow. For independent fermion modes the variance is
+\[
+ \sum_{i=1}^{2h}\lambda_i(1-\lambda_i)
+     \ln^2\!\big[\lambda_i/(1-\lambda_i)\big]\le 2h .
+\]
+Writing $\lambda_i/(1-\lambda_i)=e^{2u}$ makes each term $u^2/\cosh^2u\le1$. The reverse triangle inequality for the norm now bounds the entropy change over any time step by
+\[
+ |S_{\alpha_\pm}^\psi(t)-S_{\alpha_\pm}^\psi(t')|
+ \le \Lambda |t-t'|,\qquad \Lambda=(2/\tau)2^{h\tau}\sqrt{2h}.
+\]
+Use $\tau=0.025$ and divide each interval from \sref{sec:target} into $N_s$ equal steps. Subtract $\Lambda(0.02+0.15)/(2N_s)$ from the difference of the sampled high minimum and low maximum. This covers the maximum distance to the nearest sample on each interval.
+
+\begin{center}
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+$h$ & $N_s$ & Sampled gap & Allowance & Remaining gap & Rate from \eqref{eq:flat}\\
+\midrule
+4 & 1024 & 0.069876 & 0.020131 & 0.049745 & $7.97\times10^{-5}$\\
+4 & 2048 & 0.069876 & 0.010065 & 0.059810 & $9.58\times10^{-5}$\\
+8 & 1024 & 0.063777 & 0.030512 & 0.033265 & $5.33\times10^{-5}$\\
+8 & 2048 & 0.063777 & 0.015256 & 0.048521 & $7.77\times10^{-5}$\\
+\bottomrule
+\end{tabular}
+\captionof{table}{Vacuum chain. The final column estimates a lower bound in nats per copy. The allowance controls temporal resolution. Floating-point and spectral clipping errors are tested numerically and have no rigorous interval enclosure.}
+\end{center}
+
+\subsection{Numerical controls}
+The finite-time profile uses an eigenvalue floor $10^{-12}$ with symmetric clipping at one. We repeat selected block sizes at $10^{-10}$, increasing the thermal Fourier grid from $32768$ to $65536$. For Table~1 the floors are $10^{-14}$ and $10^{-11}$. These tests bound sensitivity to the chosen variations. For one site per block the vacuum has $C_{AC}=0$ between sites and $C_{AB}=C_{BC}=1/\pi$ off the diagonal. On $Y$ the flow rotates the sites by angle $t\ln[(1/2+1/\pi)/(1/2-1/\pi)]$, since the two mode energies are opposite. The eigenvalues on $X$ are $1/2$ plus or minus the cosine of this angle divided by $\pi$. Their entropy is nonconstant, giving an analytic lattice example of Theorem~1 without clipping.
+
+\newpage
+\section{Which chiral coordinate carries the energy?}\label{sec:residual}
+Return to four ordered endpoints. Construct two ratios from equal-time entropies,
+\begin{equation}
+ P=\frac{D_{12}D_{34}}{D_{13}D_{24}},\qquad
+ Q=\frac{D_{14}D_{23}}{D_{13}D_{24}} .
+ \label{eq:ratios}
+\end{equation}
+All endpoint weights cancel. Equation~\eqref{eq:D} gives $P=\eta_L\eta_R$ and $Q=(1-\eta_L)(1-\eta_R)$ by the cross-ratio identity. The sum $s=1+P-Q$ and the discriminant $g_0=s^2-4P$ determine the unordered pair $\{(s+\sqrt{g_0})/2,(s-\sqrt{g_0})/2\}$. With the extra response in \eqref{eq:j}, a necessary test for one common pair of chiral coordinates is
+\begin{equation}
+ \Dres=(1+P-Q)^2-4P-j^2=0 .
+ \label{eq:residual}
+\end{equation}
+The finite-time check follows by multiplying the two factors of \eqref{eq:flow},
+\[
+ e^{6[S^\psi(t)-S^\psi(0)]/c}
+   =P+Q+(1-P-Q)\cosh(2\pi t)-j\sinh(2\pi t).
+\]
+Even when \eqref{eq:residual} vanishes, other endpoints and other times can test the assumptions.
+
+\subsection{Identical static data, different answers to the test}
+Take a regulated thermal state $\rho$ for which conjugation in the computational Pauli basis reverses momentum. Choose a compatible purification $\psi$ so that the reversed preparation has purification $\psi^*$. Compare two independent copies travelling in the same direction, $\psi\otimes\psi$, with two travelling in opposite directions, $\psi\otimes\psi^*$. Group corresponding parties together. On any subset the spectra are identical by tensor multiplication. Every fixed Pauli magnitude agrees factor by factor. The bipartite LU-optimized pure-state measures agree because the Schmidt spectra agree. This comparison of products need not preserve all multipartite optimizations that mix the copies.
+
+For a fraction $p$ of forward copies with equal central charges, write $u=\eta_L$, $v=\eta_R$ in one forward copy. Use the total central charge in $D$ and $j$. Entropies and $J$ add for independent factors. Consequently
+\begin{equation}
+ P=uv,\quad Q=(1-u)(1-v),\quad j=(2p-1)(u-v),\quad
+ \Dres=4p(1-p)(u-v)^2 . \label{eq:opposite}
+\end{equation}
+For $p=1/2$ the slope vanishes, while the entropy table still has two distinct roots if $u\ne v$. Thus the table with the measured $j$ fails the common-coordinate test. A product of theories need not have a single connected dual. Passing the test at $p=1$ only establishes compatibility with these formulas.
+
+\topic{General product sectors.}
+For independent sectors indexed by $i$, use positive weights $\lambda_i=c_i/\sum_k c_k$. Then $P=\prod_i(u_iv_i)^{\lambda_i}$, $Q=\prod_i[(1-u_i)(1-v_i)]^{\lambda_i}$ and $j=\bar u-\bar v$ for weighted means $\bar u,\bar v$. The arithmetic--geometric mean inequality gives $P\le\bar u\bar v$ and $Q\le(1-\bar u)(1-\bar v)$. The function $(1+P-Q)^2-4P$ strictly decreases in both variables on $(0,1)^2$. Substitution shows $\Dres\ge0$, with equality precisely when each ordered pair $(u_i,v_i)$ agrees. This sign theorem assumes independent sectors satisfying the two conformal formulas.
+
+\newpage
+\section{Reconstruction on a finite set of endpoints}\label{sec:gram}
+The previous test sees one quadruple. We now ask if the entire entropy table can come from two increasing projective coordinates with positive endpoint weights. A projective coordinate allows a fractional linear reparametrization $f\mapsto(af+b)/(cf+d)$ with positive determinant on an ordered branch. The induced endpoint factors in differences can be absorbed in $w_i$.
+
+\subsection{An exact test for a common pair of coordinates}
+Consider ordered labels $p,x_1,\ldots,x_m,q,r$, $m\ge1$. In this section $p,q,r$ are anchors. Extend the table symmetrically and set $D_{ii}=0$. Assume finite positive off-diagonal entries. Let $P_x,Q_x$ be \eqref{eq:ratios} on $(p,x,q,r)$ and define
+\begin{align*}
+ s_x&=1+P_x-Q_x,\quad g_x=s_x^2-4P_x,\quad
+ B_{xy}=\frac{D_{xy}D_{pr}D_{qr}}{D_{xr}D_{yr}D_{pq}},\\
+ G_{xy}&=\tfrac12\big[g_x+g_y-(s_x-s_y)^2+4B_{xy}\big].
+\end{align*}
+
+\takeaway{\textbf{Theorem 3.}
+The table has the form \eqref{eq:D} with arbitrary positive endpoint weights if and only if $G=\delta\delta^{\mathsf T}$ for a real vector $\delta$ and the two lists $(s_x\pm\delta_x)/2$ are each strictly increasing in $(0,1)$. Equivalently, the matrix must be positive semidefinite of rank at most one and the lists must pass the order test.}
+
+\topic{Proof.}
+Normalize each coordinate at $(p,q,r)$ to $(0,1,\infty)$ and call the two values at $x$ $u_x,v_x$. Use column vectors $(u,1)^{\mathsf T}$ for finite coordinates and $(1,0)^{\mathsf T}$ for infinity. Absolute determinants replace differences. They are one for two anchors and for any finite point paired with infinity. Direct cancellation gives
+\[
+ P_x=u_xv_x,\quad Q_x=(1-u_x)(1-v_x),\quad
+ B_{xy}=(u_x-u_y)(v_x-v_y).
+\]
+Thus $s_x=u_x+v_x$ and $g_x=(u_x-v_x)^2$. With $\delta_x=u_x-v_x$ we have $(s_x-s_y)^2-4B_{xy}=(\delta_x-\delta_y)^2$, proving the matrix identity.
+
+Conversely choose $u_x,v_x=(s_x\pm\delta_x)/2$ in the indicated order. The diagonal equation yields $u_xv_x=P_x$, and the sum then yields $Q_x$. The off-diagonal equations give $B_{xy}$. Take $w_p=\sqrt{D_{pq}D_{pr}/D_{qr}}$, $w_q=D_{pq}/w_p$, $w_r=D_{pr}/w_p$ and $w_x=D_{xr}/w_r$. The products $P_x,Q_x,B_{xy}$ then recover $D_{px},D_{xq},D_{xy}$, respectively, completing the table. The map $u\mapsto u/(1+u)$ returns to a finite branch with positive rescalings. \hfill$\square$
+
+\topic{One sign and its limits.}
+If $G\ne0$, a real factor is unique up to a single overall sign. The sign of any nonzero anchor response $j_x$ selects the order under \eqref{eq:j}, even where the lists cross. If $G=0$ they coincide. To test measured responses, require $G=jj^{\mathsf T}$ for the anchors and compare every additional quadruple with the same ordered lists. One sign suffices for reconstruction \emph{conditional on} the model. A single sign cannot verify all its predictions. Independent endpoint weights make this an algebraic criterion. It does not enforce a particular cutoff, derivative data or the Einstein equations.
+
+\newpage
+\section{Resolution and a current reversal test}\label{sec:momentum}
+\subsection{Stability away from coincident coordinates}
+For exact $G$, pick $k$ with $|\delta_k|=d=\max_i|\delta_i|>0$. For a perturbed matrix $\widehat G$ with entrywise error at most $\epsilon_G\le d^2/2$, use the correct sign and set
+$\widehat\delta_i=\operatorname{sign}(\delta_k)\widehat G_{ik}/\sqrt{\widehat G_{kk}}$. Subtract the exact formula and rationalize the square-root difference,
+\[
+ |\widehat\delta_i-\delta_i|
+ \le\frac{\epsilon_G}{\sqrt{\widehat G_{kk}}}
+ +\frac{|\delta_i|\epsilon_G}
+ {\sqrt{\widehat G_{kk}}(d+\sqrt{\widehat G_{kk}})}
+ \le\frac{2\sqrt2\,\epsilon_G}{d}.
+\]
+Each coordinate error is bounded by half this quantity plus $|\widehat s_i-s_i|/2$. This estimate uses the maximum of the true list. Near a zero separation the labels are ill-conditioned. The code checks exact inputs to tolerance and supplies no statistical noise model.
+
+\subsection{The smooth limit}
+For sufficiently smooth chiral maps with positive derivative define the Schwarzian derivative and its stress normalization \cite{Sheikh,BH},
+\[
+ \mathcal L_\lambda=-\tfrac12\{f_\lambda,x\}
+ =-\tfrac12\left[\frac{f'''_\lambda}{f'_\lambda}
+   -\frac32\left(\frac{f''_\lambda}{f'_\lambda}\right)^2\right],\qquad
+ \langle T^{Tx}\rangle=\frac{c}{12\pi}(\mathcal L_R-\mathcal L_L).
+\]
+Here $T^{Tx}$ is rightward energy flux and positive for a hotter right sector. At the first endpoint projectively normalize $f=0$, $f'=1$, $f''=0$. Then $f(x+\xi)=\xi-\mathcal L_\lambda\xi^3/3+O(\xi^4)$. Substitute the four displacements $0,h,2h,3h$ to obtain
+\[
+ \eta_\lambda=\tfrac14(1-\mathcal L_\lambda h^2)+O(h^3),\qquad
+ J=\pi^2 h^2\langle T^{Tx}\rangle+O(h^3).
+\]
+This identifies the sign of the boundary momentum for the corresponding locally AdS solution. The derivative formula needs a smooth limit with cutoff much smaller than $h$. A finite sample alone determines no derivatives.
+
+\subsection{Current reversal on the lattice}
+For the thermal maps the equal-spacing ratio is $1/[4\cosh^2(\pi h/\beta_\lambda)]$. Section~\ref{sec:lattice} therefore predicts $u-v=0.10277559\ldots$ and $(u-v)^2=0.01056282\ldots$. Directly evaluating $J=\ii\Tr C[k_X,k_Y]$ uses the one-body modular matrices $k_X,k_Y$ extended by zero. This identity follows from the commutator of number-conserving quadratic operators.
+\begin{center}
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+Sites per block & $j$ in one chain & $\Dres$ aligned & $\Dres$ opposite\\
+\midrule
+4 & 0.1003595 & $2.23\times10^{-3}$ & 0.0122995\\
+16 & 0.1026124 & $6.30\times10^{-5}$ & 0.0105923\\
+256 & 0.1027749 & $2.35\times10^{-7}$ & 0.0105629\\
+Scaling prediction & 0.1027756 & 0 & 0.0105628\\
+\bottomrule
+\end{tabular}
+\captionof{table}{Reversing one chain conjugates its correlation matrix. A three-site Fock-space calculation independently checks the sign. Varying the spectral floor from $10^{-10}$ to $10^{-14}$ changes the reported observables at $h=256$ by less than $4\times10^{-10}$ in absolute value compared with the default floor.}
+\end{center}
+
+\newpage
+\section{What a failed coordinate test can mean in gravity}\label{sec:gravity}
+A positive $\Dres$ excludes the pair of formulas \eqref{eq:D} and \eqref{eq:j} taken together. Does it exclude a connected bulk? We construct a counterexample using the metric and matter constraints. The matching data are deliberately weaker than in \sref{sec:choi}.
+
+\takeaway{\textbf{Proposition 4.}
+For two equal-weight opposite thermal sectors ($p=1/2$) of \sref{sec:residual} with thermal scales $a=\pi/\beta_L>0$ and $b=\pi/\beta_R=2a$, a connected Einstein--scalar initial slice reproduces the renormalized lengths for every finite interval with both endpoints on the right boundary at $T=0$. If its dual preparation respects time reversal acting locally on the parties, both candidates have $J=0$. The matching statement concerns the leading classical entropy and the signed slope. It makes no identification of the full spectra, magic or microscopic theories. Existence of a dual CFT preparation remains an assumption.}
+
+\subsection{Assumptions and constraints}
+Work in three spacetime dimensions with AdS radius $L$, Newton constant $G_3$ and $c=3L/(2G_3)$ \cite{BH}. Use dimensionless bulk coordinates in a common boundary length unit. The physical Gaussian curvature $\mathcal K$ has units $L^{-2}$. For a dimensionless real massless field $\Phi$ the action is
+\[
+ I=\frac1{16\pi G_3}\int\dd^3x\,\sqrt{-g}
+       \left[\mathcal R+2/L^2-\tfrac12(\nabla\Phi)^2\right],
+\]
+where $\mathcal R$ is scalar curvature. The Einstein equation is
+$\mathcal R_{\mu\nu}+2g_{\mu\nu}/L^2=\partial_\mu\Phi\partial_\nu\Phi/2$.
+On a time-reflection slice the extrinsic curvature and normal scalar momentum vanish. The momentum constraint is then automatic. The normal projection, using the intrinsic scalar curvature $2\mathcal K$, gives
+\begin{equation}
+ 1+L^2\mathcal K=\tfrac14(\partial_\rho\Phi)^2,\qquad
+ L^{-2}\dd s_\Sigma^2=\dd\rho^2+R(\rho)^2\dd x^2,\qquad
+ L^2\mathcal K=-R''/R . \label{eq:constraint}
+\end{equation}
+Here $\rho$ is proper radial distance in units $L$, increasing toward the right boundary. The field is homogeneous along $x$. The matter obeys the null energy condition since the contraction with a null vector is proportional to a square.
+
+\subsection{The length data to reproduce}
+Assume the classical minimal-geodesic prescription on a reflection slice, with the standard homology condition and no competing winding branch \cite{RT,HRT,Wall}. Subtract the common endpoint divergence so that the vacuum has $\HH(\ell)=2\ln\ell$. Then $\HH=(6/c)S_{\rm ren}$ equals the renormalized length in units of $L$. For the opposite product use its total central charge. Writing $W_a(\ell)=\sinh(a\ell)/a$, the target is
+\begin{equation}
+ \HH(\ell)=\ln[W_a(\ell)W_b(\ell)],\qquad
+ p(\ell)=\HH'(\ell)=a\coth(a\ell)+b\coth(b\ell) . \label{eq:length}
+\end{equation}
+Time reversal with a local antiunitary action on the parties sends $J$ to $-J$ and leaves any invariant density operator fixed. This supplies the zero slope for such a preparation. The classical constraints alone do not define the quantum modular Hamiltonians.
+
+\newpage
+\section{Recovering a spatial metric from the lengths}\label{sec:abel}
+On the right exterior use $z=1/R$ and define the positive radial factor $U$ by
+\[
+ L^{-2}\dd s_\Sigma^2=z^{-2}[U(z^2)^2\dd z^2+\dd x^2],
+ \qquad R'(\rho)=R/U .
+\]
+The argument of $U$ is the square of the inverse area radius. The geodesic first integral for translation in $x$ is $R^2\dd x/\dd l$, with $l$ dimensionless arclength. At the turning point $z=w$ it equals $1/w$. The endpoint variation of the on-shell length gives the same constant as $\dd\HH/\dd\ell$. Hence $w=1/p(\ell)$. The unit-speed equation then gives $|\dd x/\dd z|=zU(z^2)/\sqrt{w^2-z^2}$. Integrating both halves,
+\begin{equation}
+ \ell(w)=2\int_0^w\frac{zU(z^2)}{\sqrt{w^2-z^2}}\dd z,\qquad
+ U(w^2)=\frac1\pi\int_0^w\frac{\ell'(u)}{\sqrt{w^2-u^2}}\dd u .
+ \label{eq:abel}
+\end{equation}
+Here $\ell(w)$ is the inverse of $1/p(\ell)$ and $0<w<1/(a+b)$. The inverse exists since $p$ decreases from infinity to $a+b$.
+
+\subsection{Inverting the integral}
+For $x_0=w^2$ substitute $v=z^2$ in the first integral. The result is $\ell(\sqrt{x_0})=\int_0^{x_0} U(v)\dd v/\sqrt{x_0-v}$. Applying this same integral transform again gives $\pi\int_0^{x_0}U(v)\dd v$, since
+\[
+ \int_v^{x_0}\frac{\dd y}{\sqrt{(x_0-y)(y-v)}}=\pi .
+\]
+On compact exterior ranges the endpoint square-root singularities are integrable and the exchange of integrals is justified. Differentiating the second transform with its kernel written as a function of the integration distance uses $\ell(0)=0$. Substitution $y=u^2$ gives the second formula in \eqref{eq:abel}. This is the Abel inversion used for spacelike geodesics \cite{Bilson,Chae}. The recovered length has the correct derivative. The common vacuum behavior at small width fixes the additive constant.
+
+\subsection{A form useful for the energy constraint}
+Let $\theta$ be uniform on $[0,\pi/2]$ and put $Y_0=\sin^2\theta$. Define $F(x_0)=\ell'(\sqrt{x_0})/2$. The substitution $u=w\sin\theta$ gives $U(x_0)=\Exp F(x_0Y_0)$. For $i=1,2$ put $a_1=a$, $a_2=b$, $p_i=a_i\coth(a_i\ell)$ and $v_i=p_i^2-a_i^2=-\dd p_i/\dd\ell$. With $p=p_1+p_2$, $V=v_1+v_2$ and $x_0=p^{-2}$,
+\begin{align}
+ F(x_0)&=\frac{p^2}{2V}=\frac1{1-x_0 r(x_0)},\nonumber\\
+ r(x_0)&=p^2-2V=2(a^2+b^2)-(p_1-p_2)^2 . \label{eq:F}
+\end{align}
+Indeed $\dd(1/p)/\dd\ell=V/p^2$. The function $a_i\coth(a_i\ell)$ increases with $a_i$ and $a_i^2/\sinh^2(a_i\ell)$ decreases, using $\sinh y\cosh y>y$ and $y\coth y>1$ for $y>0$. Hence $|p_1-p_2|$ increases with $\ell$ for unequal scales. The function $r$ is then strictly decreasing in $x_0$.
+
+\newpage
+\section{A real scalar supports the entire exterior}\label{sec:energy}
+The construction would fail for real massless matter if the left side of \eqref{eq:constraint} became negative. We now prove the required inequality on the exterior for arbitrary $a,b>0$.
+
+\subsection{Comparison with a constant-curvature profile}
+First $F$ is increasing from $F(0)=1$. Its logarithmic derivative with respect to $\ell$ is $2(\sum_i p_i v_i)/V-2V/p$. This is positive since Cauchy--Schwarz gives
+\[
+ V^2\le\Big(\sum_i v_i/p_i\Big)\Big(\sum_i p_i v_i\Big)
+ <p\sum_i p_i v_i .
+\]
+Fix $x_0$ in the exterior. Define $\mu=(1-U(x_0)^{-2})/x_0>0$ and freeze this number. Compare $F(u)$ to $F_0(u)=(1-\mu u)^{-1}$ on $[0,x_0]$. The elementary integral with $\tan\theta$ as variable gives
+\[
+ \Exp F_0(x_0Y_0)=(1-\mu x_0)^{-1/2}=U(x_0)=\Exp F(x_0Y_0) .
+\]
+For $u>0$ the sign of $F-F_0$ is that of $r(u)-\mu$. For unequal scales this difference crosses once from positive to negative by monotonicity and equal averages. Write $u_*$ for the crossing. Both profiles increase. Thus
+$(F-F_0)[F+F_0-F(u_*)-F_0(u_*)]\le0$ pointwise. Averaging cancels the constant part and gives $\Exp F^2\le\Exp F_0^2$, with both functions evaluated at $x_0Y_0$. For equal scales the two profiles coincide.
+
+From \eqref{eq:F}, $uF'=F^2-F+u^2r'F^2\le F^2-F$. Differentiate under the average on a compact exterior range. Holding $\mu$ fixed for the comparison function gives
+\begin{align*}
+ 0<U+2x_0 U'&\le 2\Exp F^2-U\le2\Exp F_0^2-U\\
+ &=\left.(1+2u\partial_u)(1-\mu u)^{-1/2}\right|_{u=x_0}=U^3 .
+\end{align*}
+Since $\dd x_0/\dd\rho=-2x_0/U$ with $x_0=z^2$, differentiating $R'=R/U$ yields
+\[
+ L^2\mathcal K=-\frac{U+2x_0U'}{U^3},\qquad
+ 1+L^2\mathcal K=-x_0^2 m'(x_0),\qquad m(x_0)=\frac{1-U(x_0)^{-2}}{x_0}.
+\]
+For $a\ne b$ the inequality is strict, so $-1<L^2\mathcal K<0$. Equation~\eqref{eq:constraint} now defines a smooth real scalar gradient. For $a=b$ the scalar can vanish.
+
+\subsection{Boundary coefficients}
+Set $M=(a^2+b^2)/2$ and $d_0=a^2-b^2$. Then $p_1-p_2=d_0\ell/3+O(\ell^3)$ and $\ell=2\sqrt{x_0}+O(x_0^{3/2})$. Expand \eqref{eq:F} and use $\Exp Y_0=1/2$, $\Exp Y_0^2=3/8$ to obtain
+\[
+ U=1+2Mx_0+(6M^2-d_0^2/6)x_0^2+O(x_0^3),\quad
+ m=4M-d_0^2 x_0/3+O(x_0^2).
+\]
+The scalar can have zero boundary source. Integrating its gradient gives $\Phi=v z^2+O(z^4)$ with $v^2=d_0^2/3$. The leading mass coefficient agrees with the average thermal stress. This argument treats the open exterior. A smooth extension at the minimum radius needs another check.
+
+\newpage
+\section{A smooth connected completion for \texorpdfstring{$b=2a$}{b = 2a}}\label{sec:throat}
+For the special ratio $b=2a$, put $t_0=\tanh(a\ell)$. Substitution into \eqref{eq:length} gives
+$w=t_0/[a(2+t_0^2)]$. Differentiating in $t_0$ and eliminating it on $0<t_0<1$ gives
+\[
+ F(x_0)=\frac{3+(1-8a^2x_0)^{-1/2}}{4(1-9a^2x_0)} .
+\]
+For example, $\sqrt{1-8a^2w^2}=(2-t_0^2)/(2+t_0^2)$. To isolate the singular term, represent the square-root factor by a second independent average of $(1-\lambda x_0)^{-1}$ with $\lambda=8a^2\sin^2\theta$. Partial fractions and the first average give
+\begin{equation}
+ U(x_0)=\frac{3}{2\sqrt{1-9a^2x_0}}
+ -\Exp_\theta\!\left[\frac{\lambda}{4(9a^2-\lambda)\sqrt{1-\lambda x_0}}\right].
+ \label{eq:regular}
+\end{equation}
+Here $\Exp_\theta[9a^2/(9a^2-\lambda)]=3$. All denominators in the second term stay away from zero at $x_0=1/(9a^2)$. The remainder is analytic there.
+
+\subsection{Continue through the minimum}
+Set $R_{\min}=3a$, $u=\sqrt{R^2-R_{\min}^2}$ and place $\rho=0$ at $u=0$. Equation~\eqref{eq:regular} gives
+$\dd\rho/\dd u=uU/R^2=3/(2R_{\min})+O(u)$, analytic with nonzero limit. Thus $R(\rho)$ extends analytically near zero, $R'(0)=0$, and $R''(0)/R_{\min}=4/9$. The scalar slope $k=\partial_\rho\Phi$ has $k^2(0)=20/9$, so a fixed sign also extends smoothly.
+
+On the left, keep this continuation near zero. Multiply its slope by a smooth cutoff farther left while $|k|<2$. Add a disjoint broad smooth bump with $|k|<2$ to make $\int_{\mathbb R}k\,\dd\rho=0$. Its width can supply any finite integral. This gives zero scalar source on both ends after an additive shift. Solve
+$R''=(1-k^2/4)R$ toward negative $\rho$ with the matched data. While $R>0$ it is strictly convex, so moving left from the minimum increases $R$ and positivity persists. Outside the left support $R=A_-e^{-\rho}+B_-e^\rho$ with $A_->0$. This constructs a complete slice with two asymptotic radial regions and $x\in\mathbb R$.
+
+It is simply connected with negative curvature. Finite endpoints therefore have a unique minimizing geodesic. A right-to-right geodesic cannot turn on the left, since reaching the throat requires conserved momentum at most $R_{\min}$ while a left turning point would require more than $R_{\min}$. The limiting case approaches the throat only at infinite width. Thus the computed branch gives all finite widths in \eqref{eq:length}. This proves the geometric part of Proposition~4.
+
+\subsection{A forward calculation}
+For $a=1,b=2$ the code evaluates \eqref{eq:regular}, then integrates the width in \eqref{eq:abel} and the length
+\[
+ 2\ln(2w)+2\int_0^{\pi/2}\frac{U(w^2\sin^2\theta)-1}{\sin\theta}\,\dd\theta .
+\]
+The subtraction removes the vacuum divergence. At 12 widths from $0.05$ to $4$, the maximum absolute length error is below $4\times10^{-13}$ in the reference run. We also compare the unsubtracted Abel inversion and a finite-difference curvature calculation. The completion proof here only asserts smoothness for the specified ratio.
+
+\newpage
+\section{Tilting an interval distinguishes the candidates}\label{sec:tilt}
+For an interval centered at $T=0$ use invariant width $\ell$ and rapidity $\chi$, so $\Delta x=\ell\cosh\chi$, $\Delta T=\ell\sinh\chi$ and $\ell_\pm=\ell e^{\pm\chi}$. For the opposite thermal pair the answer follows from the two independent chiral formulas,
+\[
+ \HH_{\rm opp}(\ell,\chi)=\tfrac12\sum_{i=1,2}\sum_{\nu=\pm}\ln W_{a_i}(\ell_\nu).
+\]
+We compute the short-interval prediction of the connected scalar candidate at fixed $\chi$. Assume a smooth source-free development, a flat boundary, spatial homogeneity, zero momentum and the usual near-boundary extremal branch.
+
+\subsection{The normalizable metric terms}
+Use a Fefferman--Graham coordinate $y$ with radial metric $L^2\dd y^2/y^2$ and zero radial cross terms \cite{deHaro}. This coordinate differs from $z$ by $O(z^3)$. Write
+\[
+ L^{-2}\dd s^2=y^{-2}[\dd y^2-A(T,y)^2\dd T^2+B(T,y)^2\dd x^2],\qquad
+ \Phi=v(T)y^2+O(y^4).
+\]
+The boundary stress is conserved and traceless in the absence of sources. Homogeneity and zero momentum make it constant. With the common mass parameter the expansions are
+\[
+ A=1-My^2+C_Ty^4+O(y^6),\qquad B=1+My^2+C_xy^4+O(y^6).
+\]
+At the initial time, $R=B/y$ and $m=R^2-(\partial_\rho R)^2$ give $\lim_{z\to 0}m(z^2)=4M$. For the radial variable $\rho_{\rm FG}=-\ln y$ set $\mathfrak a=A/y$, $\mathfrak b=B/y$. Primes here are derivatives in $\rho_{\rm FG}$. Then $\mathfrak a''/\mathfrak a=1+8C_Ty^4+O(y^6)$ and the corresponding spatial term has $C_x$. Their logarithmic derivatives have product $1-4(C_T+C_x)y^4+O(y^6)$. Intrinsic derivatives in $T$ enter the dimensionless diagonal equations at $O(y^6)$ because the $y^2$ coefficients are constant. The radial equation and the temporal equation divided by its metric component give at order $y^4$
+\[
+ -8(C_T+C_x)=2v(T)^2,\qquad -4C_T+4C_x=0 .
+\]
+Thus $C_T=C_x=-v(T)^2/8$. For several independent massless scalars replace $v^2$ by the squared Euclidean norm of the coefficient vector.
+
+\subsection{Length variation}
+Relative to the zero-momentum black hole of parameter $M$, the leading change inside the brackets of the metric is $-v(0)^2 y^4(-\dd T^2+\dd x^2)/4$. At this order use the vacuum semicircle $y=(\ell/2)\sin\theta$ boosted by $\chi$. Its dimensionless line element is $\dd\theta/\sin\theta$ and its tangential boundary fraction is $\sin^2\theta$. Extremality removes the first path variation. Time reflection gives $v(T)=v(0)+O(T^2)$. Hence
+\[
+ \HH_{\rm con}=\sum_{\nu=\pm}\ln W_{\sqrt M}(\ell_\nu)
+ -\frac{v(0)^2}{8}\left(\frac{\ell}{2}\right)^4\int_0^\pi\sin^5\theta\,\dd\theta
+ +O_\chi(\ell^6).
+\]
+Using $\int\sin^5\theta\,\dd\theta=16/15$ over this range, $v(0)^2=d_0^2/3$, and $\ln W_a(u)=\ln u+a^2u^2/6-a^4u^4/180+O(u^6)$ gives
+\begin{equation}
+ \HH_{\rm opp}-\HH_{\rm con}
+ =-\frac{(a^2-b^2)^2\ell^4}{360}\,[\cosh(4\chi)-1]+O_\chi(\ell^6).
+ \label{eq:tilt}
+\end{equation}
+The two answers agree at $\chi=0$. The difference tests Lorentzian evolution using short tilted intervals.
+
+\newpage
+\section{A degeneracy within one matter theory}\label{sec:twoscalar}
+The thermal product and the connected example involve different candidate descriptions. One can also keep the gravitational action fixed. Use two identical free massless scalars $\boldsymbol\Phi=(\Phi_1,\Phi_2)$ with a sum of the two kinetic terms. This section gives a local-in-time prediction for smooth classical solutions. It assumes no matching of microscopic magic measures.
+
+\subsection{The same initial geometry}
+On a reflection slice the constraint \eqref{eq:constraint} depends only on $|\partial_\rho\boldsymbol\Phi|^2$. On the right end use $y$ from \sref{sec:tilt}. Choose $v>0$, a real $\kappa$, and the same vanishing source for both profiles. Near the boundary set
+\[
+ \partial_y\boldsymbol\Phi_\kappa(0,y)
+  =2vy\big(\cos(\kappa y^2),\sin(\kappa y^2)\big).
+\]
+Varying $\kappa$ changes the direction of the gradient while keeping its norm fixed. One global construction starts with an odd smooth radial derivative on $\rho\in\mathbb R$, zero near zero and of magnitude $k_*e^{-2\rho}$ for large positive $\rho$, with magnitude everywhere below two. Multiply its direction by a rotation whose angle is even in $\rho$. Solve $R''=(1-|\partial_\rho\boldsymbol\Phi|^2/4)R$ once with $R(0)>0$ and $R'(0)=0$. The same positive convex $R$ works for all rotations. At the right end $y$ is a fixed multiple of $e^{-\rho}$, so the sign and scale give the stated $v$ and the rotation can equal $\kappa y^2$ there. Oddness makes the integrated derivative zero between the ends. Thus both sources vanish. All initial minimal lengths and boundary stresses agree. The leading scalar coefficients also agree.
+
+\subsection{A different future at fixed physical time}
+Expand $\boldsymbol\Phi=\mathbf v(T)y^2+\mathbf w(T)y^4+\mathbf u(T)y^6+O(y^8)$.
+At $T=0$ all first time derivatives vanish. Integrating the specified gradient gives
+\[
+ \mathbf v=(v,0),\qquad
+ \mathbf w=(0,\kappa v/2),\qquad
+ \mathbf u=(-\kappa^2v/6,0).
+\]
+In the metric of \sref{sec:tilt} the homogeneous massless wave equation reads
+\[
+ \boldsymbol\Phi_{yy}+
+ [\partial_y\ln(AB)-1/y]\boldsymbol\Phi_y
+ -A^{-2}\big[\boldsymbol\Phi_{TT}+
+       \partial_T\ln(B/A)\boldsymbol\Phi_T\big]=0 .
+\]
+Use $AB=1-(M^2+|\mathbf v|^2/4)y^4+O(y^6)$ and $A^{-2}=1+2My^2+O(y^4)$. Matching $y^2$ and $y^4$ gives
+\[
+ \ddot{\mathbf v}=8\mathbf w,\qquad
+ \ddot{\mathbf w}=24\mathbf u-8(M^2+|\mathbf v|^2/4)\mathbf v-2M\ddot{\mathbf v}.
+\]
+The coefficient of $T^4$ in $|\mathbf v(T)|^2$ is $\mathbf v\cdot\mathbf v^{(4)}/12+|\ddot{\mathbf v}|^2/4$ at zero. Subtract the $\kappa=0$ solution. The two contributions are $-32\kappa^2v^2/12$ and $4\kappa^2v^2$, while the $T^2$ difference vanishes. For equal-time short intervals at fixed $T$, the first scalar length term is $-|\mathbf v(T)|^2\ell^4/120$ by the same local variation as in \sref{sec:tilt}. Hence
+\begin{equation}
+ \lim_{T\to0}\frac1{T^4}
+ \lim_{\ell\to0}\frac{\HH_\kappa(T,\ell)-\HH_0(T,\ell)}{\ell^4}
+ =-\frac{\kappa^2 v^2}{90}. \label{eq:time}
+\end{equation}
+The order of limits avoids a claim about uniform remainders. Initial geometry alone misses the relative direction of the two matter gradients. Their future metric response distinguishes the solutions.
+
+\newpage
+\section{Can the residual identify a field dimension?}\label{sec:scalar}
+For a separate controlled calculation add $-m_\Phi^2\Phi^2/2$ inside the action brackets of \sref{sec:gravity}. Set $m_\Phi^2L^2=\Delta(\Delta-2)$, $\Delta>1$, with the standard source-free falloff. Prescribe $\Phi(0,y)=A_s y^\Delta$ throughout the near-boundary patch sampled by the geodesics. Both the normal momentum and the extrinsic curvature vanish. Write the spatial metric as $L^2 y^{-2}(\dd y^2+f(y)^2\dd x^2)$. The constraint now contains $[(y\Phi_y)^2+m_\Phi^2L^2\Phi^2]/4$. Since $R=f/y$ and $\partial_\rho=-y\partial_y$, this gives
+\[
+ y^2 f''-y f'+\tfrac12\Delta(\Delta-1)A_s^2 y^{2\Delta}f=0.
+\]
+The homogeneous powers are $0,2$. The coefficient at power $p$ in either series is the previous coefficient at $p-2\Delta$ times $-\Delta(\Delta-1)A_s^2/[2p(p-2)]$. Thus $f=1+My^2-A_s^2 y^{2\Delta}/8+o(y^{2\Delta})$. The first length variation at fixed $M$ is
+\[
+ \delta\HH(\ell)=-b_\Delta A_s^2\ell^{2\Delta}+o(\ell^{2\Delta}),\qquad
+ b_\Delta=\frac{\Bfun(\Delta+1,1/2)}{8\,2^{2\Delta}},
+\]
+since the semicircle integral of $\sin^{2\Delta+1}\theta$ on $[0,\pi]$ equals the Euler beta function $\Bfun(\Delta+1,1/2)$. Terms from the background $M$ correct this variation at higher order.
+
+\subsection{The exponent and its ambiguity}
+For equal spacing $h$, $P=e^{2[\HH(h)-\HH(2h)]}$ and $Q=e^{\HH(h)+\HH(3h)-2\HH(2h)}$. We compute the entropy discriminant $g_0=(1+P-Q)^2-4P$. It equals $\Dres$ for a time-reversal-invariant preparation with $j=0$. Otherwise $\Dres=g_0-j^2$. The reference $f=1+My^2$ has $g_0=0$. Its small-width limits are $P=1/16$ and $Q=9/16$. At these values the first variation of $g_0$ is $-3\delta P-\delta Q$. Setting $\nu=2\Delta$, the changes are
+$\delta P=-(b_\Delta/8)(1-2^\nu)A_s^2h^\nu+o(h^\nu)$ and
+$\delta Q=-(9b_\Delta/16)(1+3^\nu-2^{\nu+1})A_s^2h^\nu+o(h^\nu)$.
+Substitution gives
+\[
+ g_0=\frac{3b_\Delta}{16}(5+3^{2\Delta+1}-2^{2\Delta+3})A_s^2h^{2\Delta}
+       +o(h^{2\Delta}).
+\]
+For $\Delta=2$ the coefficient is $3/16$. In the connected example $A_s^2=(a^2-b^2)^2/3$ at leading order. The result equals $(a^2-b^2)^2h^4/16$, exactly the first term of \eqref{eq:opposite} at $p=1/2$. An exponent of four alone cannot identify a massless bulk scalar.
+
+\begin{center}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+$\Delta$ & 1.25 & 1.50 & 1.75 & 2.00 & 2.50\\
+\midrule
+Inferred $\Delta$ & 1.24997 & 1.49996 & 1.74996 & 1.99996 & 2.49979\\
+Ratio to leading term & 0.99999 & 0.99998 & 0.99998 & 0.99997 & 1.00020\\
+\bottomrule
+\end{tabular}
+\captionof{table}{Short-interval test at $h=0.00625$, $M=0.2$, $A_s=0.8$. The inferred value is $\tfrac12\log_2[g_0(2h)/g_0(h)]$. The code integrates the full spatial geodesic using the two series and solves for its turning point. It varies quadrature from 48 to 160 nodes and series depth from 9 to 12. The smallest residual is about $2.1\times10^{-12}$, where cancellation affects the last digits.}
+\end{center}
+The test takes the classical limit first. Bulk quantum entropy can mask a small residual at fixed $c$ \cite{FLM}. The next sections describe independent checks of the time-dependent coefficients.
+
+\newpage
+\section{A short Lorentzian evolution}\label{sec:evolution}
+We test \eqref{eq:tilt} and \eqref{eq:time} by evolving the coupled classical equations in a near-boundary patch. For a related evolution in five dimensions see Ref.~\cite{Wu}. We choose the inverse area radius $z$ instead of the Fefferman--Graham variable $y$. Set the boundary lapse to one and use
+\[
+ L^{-2}\dd s^2=z^{-2}\left[-A_{\rm p}\,\dd T^2+\frac{\dd z^2}{F_{\rm p}}+\dd x^2\right],\quad
+ F_{\rm p}=1-z^2m,\quad A_{\rm p}=F_{\rm p} e^{-2\delta_{\rm p}},\quad \lambda_{\rm p}=F_{\rm p} e^{-\delta_{\rm p}}.
+\]
+The subscript $\mathrm p$ identifies the polar coordinate gauge. The dimensionless mass $m=m(T,z)$ reduces on the initial slice to the mass function in \sref{sec:energy}. Define vector fields $\mathbf q=\partial_z\boldsymbol\Phi/(2z)$ and $\mathbf u_{\rm p}=\partial_T\boldsymbol\Phi/(2z\lambda_{\rm p})$. In this section $\mathbf u_{\rm p}$ denotes a rescaled time derivative, distinct from the expansion coefficient $\mathbf u$.
+
+\subsection{Evolution and a constraint that is not imposed}
+Commuting derivatives and using $\partial_T[\partial_T\boldsymbol\Phi/(z\lambda_{\rm p})]=\partial_z[\lambda_{\rm p}\partial_z\boldsymbol\Phi/z]$ gives
+\[
+ \partial_T\mathbf q=\partial_z(\lambda_{\rm p}\mathbf u_{\rm p})+\lambda_{\rm p}\mathbf u_{\rm p}/z,\qquad
+ \partial_T\mathbf u_{\rm p}=\partial_z(\lambda_{\rm p}\mathbf q).
+\]
+For $D_s=|\mathbf q|^2+|\mathbf u_{\rm p}|^2$, the $xx$ and radial-minus-temporal mixed-index Einstein equations yield
+\[
+ \partial_z F_{\rm p}-F_{\rm p}\partial_z\delta_{\rm p}=2(F_{\rm p}-1)/z,\qquad
+ zF_{\rm p}\partial_z\delta_{\rm p}=2z^4F_{\rm p}D_s .
+\]
+For instance, in the metric with $L$ scaled out, the spatial Ricci component is $-R\nabla^2 R$ for $R=1/z$ on the $(T,z)$ base. Substitution gives the first identity. The two-dimensional base Ricci terms cancel in the second. Hence
+\[
+ \partial_z\delta_{\rm p}=2z^3D_s,\qquad
+ \partial_z(me^{-\delta_{\rm p}})=-2zD_s e^{-\delta_{\rm p}},\qquad
+ \partial_Tm=-4zF_{\rm p}\lambda_{\rm p}\,\mathbf q\cdot\mathbf u_{\rm p} .
+\]
+The last equation uses $\mathcal R_{Tz}=\partial_T F_{\rm p}/(2zF_{\rm p})$. We integrate only the two radial equations with $m(T,0)=4M$ and $\delta_{\rm p}(T,0)=0$. The last equation checks the evolution independently. At $z=0$ use the smooth limits $\mathbf q(T,0)=\mathbf v(T)$, $\mathbf u_{\rm p}(T,0)=0$ and $\partial_T\mathbf q=2\partial_z(\lambda_{\rm p}\mathbf u_{\rm p})$.
+
+\subsection{Inputs and boundary result}
+For the rotating gradient take $M=0.1$, $v=0.25$, $\kappa=0,6$. Use the initial series of \sref{sec:scalar} at $\Delta=2,A_s=v$ for the metric since the squared gradient is unchanged. The map $z=y/f(y)$ multiplies the input vector $\partial_{y^2}\boldsymbol\Phi$ by $\dd(y^2)/\dd(z^2)=f^3/(f-yf')$ to obtain $\mathbf q$. For the connected example with $a=1,b=2$ use $F_{\rm p}=U^{-2}$ and $|\mathbf q|^2=(1+L^2\mathcal K)/(z^4 F_{\rm p})$ from \eqref{eq:constraint}. The code expands $U$ in $z^2$ before subtracting the first two powers in the numerator. In both cases $\mathbf u_{\rm p}=0$ initially.
+
+With 640 steps up to $T=0.1$, the ratio $(|\mathbf v_\kappa|^2-|\mathbf v_0|^2)/(\kappa^2v^2T^4)$ is $1.33302$ at $T=0.025$ and $1.32818$ at $T=0.1$. The small-time prediction is $4/3$. The maximum absolute residual of the time equation for $m$ on the sampled interior time grid is below $10^{-11}$ in this run.
+
+\newpage
+\section{Spacelike extremal curves in the evolving patch}\label{sec:arcs}
+We compute the lengths directly. The numerical problem follows the short extremal branch. A search over competing global surfaces is outside this check.
+
+\subsection{Turning point and endpoint conditions}
+Use $x$ as a parameter. Primes now mean $\dd/\dd x$. The length integrand is $z^{-1}\sqrt{1+z'^2/F_{\rm p}-A_{\rm p} T'^2}$. Translation invariance makes
+$p_x=1/[z\sqrt{1+z'^2/F_{\rm p}-A_{\rm p}T'^2}]$ constant. Put $b_T=A_{\rm p}T'$. Reflection in $x$ for equal times or in $(x,T)$ for an interval centered at zero places $z=w$, $z'=0$ at the midpoint. Write $b_*=b_T(0)$ and $A_*=A_{\rm p}$ there. The first integral and the temporal Euler--Lagrange equation give
+\begin{align*}
+ z'^2/F_{\rm p}&=\nu_* w^2/z^2-1+b_T^2/A_{\rm p},\qquad
+ \nu_*=(p_x w)^{-2}=1-b_*^2/A_*,\\
+ b_T'&=\tfrac12[(\partial_T F_{\rm p})z'^2/F_{\rm p}^2+(\partial_T A_{\rm p})(b_T/A_{\rm p})^2].
+\end{align*}
+Indeed the momentum conjugate to $T$ is $-p_x b_T$. On the right half put $z=w\cos\theta$, $0<\theta<\pi/2$. Define the positive factor $H_{\rm p}$ by
+\[
+ H_{\rm p}^{-2}=F_{\rm p}\left[1+\frac{b_T^2/A_{\rm p}-b_*^2/A_*}{\nu_*\tan^2\theta}\right],\quad
+ \frac{\dd x}{\dd\theta}=\frac{w\cos\theta}{\sqrt{\nu_*}}H_{\rm p},\quad
+ \HH=2\ln(2w)+2\int_0^{\pi/2}\frac{H_{\rm p}-1}{\cos\theta}\,\dd\theta .
+\]
+The last expression follows from the integrand $1/(p_x z^2)$ after subtraction of the boundary divergence. Integrate $\dd T/\dd x=b_T/A_{\rm p}$ and the equation for $b_T$. Match the half-width $\ell\cosh\chi/2$ and the endpoint time. For $\chi=0$ adjust the central time with $b_*=0$. For a tilted interval centered at zero, keep the central time zero and adjust $b_*$ to produce $\Delta T/\Delta x=\tanh\chi$.
+
+\subsection{Independent resolution checks}
+Use fourth-order Runge--Kutta evolution, centered fourth-order spatial differences, and even $\mathbf q$, odd $\mathbf u_{\rm p}$ at the boundary. A sixth spatial difference with coefficients $(1,-6,15,-20,15,-6,1)/(128\,\Delta z)$ added to each time derivative damps grid-scale modes \cite{KO}. Its smooth-field error is $O(\Delta z^5)$. An earlier undamped run at grid ratio $\Delta T_{\rm grid}/\Delta z=0.8$ discarded two outer nodes per stage. At $T=0.1$ its scalar ratio shifted from $1.32818$ at 160 steps to $-51.94$ at 640. We changed the ratio to $1.2$, added damping and now discard three outer nodes per derivative stage. This comparison does not isolate the effect of damping. No outer boundary data enter. The radial integrals use fourth-order quadrature. Interpolate the metric on six nodes per coordinate, and integrate the half arc by iteration on Gauss--Legendre nodes.
+
+\begin{center}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Comparison & Larger $\ell$ & Ratio & Smaller $\ell$ & Ratio\\
+\midrule
+Tilt at $\chi=\ln 2$, Eq.~\eqref{eq:tilt} & 0.048 & 0.99535 & 0.016 & 0.99948\\
+Two profiles at $T=0.1$, Eq.~\eqref{eq:time} & 0.16 & 0.99277 & 0.04 & 0.99587\\
+\bottomrule
+\end{tabular}
+\captionof{table}{Numerical length difference divided by the leading prediction. The displayed run uses 96 steps and 52 nodes. At fixed $T=0.1$ the second ratio tends first to the finite-time coefficient near $0.9961$. The smallest difference is about $6.4\times10^{-12}$. The code varies steps from 24 to 96 and nodes from 20 to 52.}
+\end{center}
+
+\newpage
+\section{Interpretation and research priorities}\label{sec:scope}
+\subsection{What changes if the conjecture holds?}
+A theory could reproduce every leading single-interval entropy by a successful geometric fit and still require a large supply of magic to reproduce the state. In particular, the vacuum response in \eqref{eq:vac} needs no excited matter source. A positive result in \sref{sec:d1d5} would exclude all high-fidelity vacuum preparations in the restricted Clifford model of \sref{sec:test} with sublinear resources in $c$. One could then test which part of the cost belongs to an encoding map by repeating the measurement on its Choi state.
+
+Momentum orientation is a second piece of information. The pair of conjugate states has the same scalar magic in every conjugation-invariant convention considered here. Yet the relative phase information measured by the signed modular response has an operational cost, even under collective processing of many copies. The sign is defined relative to fixed labels and an external time convention. Reversing that convention as well would change the question.
+
+\subsection{How the proposal relates to prior work}
+\begin{itemize}
+\item Modular response and chirality are established tools \cite{KimJ,Zou,LiFlow,Vardhan,Zang}. In particular, Vardhan and collaborators relate the optimized overlap with the conjugate state to magic. Their Proposition~4 already implies $-\ln F_n(\psi,\psi^*)\le2 M_{\mathcal P,n}(\psi)$ upon optimizing each party's basis. Theorem~1 supplies a positive exponent and also covers nonconstant curves with zero initial slope against flat references. Theorem~2 transfers a pair exponent to separable channels under equal single-party entropies.
+\item Nontrivial area operators constrain stabilizer codes \cite{CaoArea}. The tension of a replica defect can change a bulk extremal area \cite{CaoBack}. Matter inputs can change the entropy remainder of approximate codes \cite{CaoCode}. A vacuum modular response, a derivative with respect to defect tension and a derivative with respect to a matter input are different experiments. The four-party partition also differs from the three-party spectral tests of Ref.~\cite{Akella} and from a fixed Majorana basis in the Sachdev--Ye--Kitaev model \cite{Goto}.
+\item Reconstruction work has studied cross ratios, common geometric sources, area commutators and covariant entropy inversion \cite{Brown,KimGeometry,LiMetric,Held,Chae}. Our test specifies two chiral coordinate maps on one branch. Continuum vacuum limits already obstruct stabilizer descriptions in local field theory \cite{Benedetti}. In four bulk dimensions, a violation of a stabilizer entropy inequality can rule out stabilizer descriptions of covariant data \cite{Ju}. The ambiguity here concerns the sign under conjugation, or restricted single-interval data in the matter examples.
+\end{itemize}
+
+\subsection{What would settle the next question?}
+First compute the two regulated moments of \sref{sec:d1d5} and report the error on the entire intervals. Then compare the finite modular curves in the two matter preparations of \sref{sec:twoscalar}. The physical-time evolution already distinguishes them. Whether the regulated boundary modular response detects the same hidden matter data is open. A calculation of only the initial slopes cannot decide this question.
+
+\takeaway{\textbf{Scope.}
+These tests constrain reconstructions from selected scalar observables. A quantum state also specifies how its overlapping reduced operators act. This distinction is consistent with the broad idea of spacetime emerging from quantum information. The results do not establish a failure of holographic duality at high energy or identify fundamental ultraviolet degrees of freedom.}
+
+\newpage
+\markboth{References}{References}
+\begingroup
+\small
+\begin{thebibliography}{99}
+\setlength{\itemsep}{.18em plus .04em}
+\setlength{\parskip}{0pt}
+\bibitem{ADH} A.~Almheiri, X.~Dong and D.~Harlow, \emph{Bulk Locality and Quantum Error Correction in AdS/CFT}, \preprint{1411.7041}.
+\bibitem{Leone} L.~Leone, S.~F.~E.~Oliviero and A.~Hamma, \emph{Stabilizer R\'enyi entropy}, \preprint{2106.12587}.
+\bibitem{Gott} D.~Gottesman, \emph{Stabilizer Codes and Quantum Error Correction}, \preprint{quant-ph/9705052}.
+\bibitem{Sierant} P.~Sierant, \emph{Exact quantification of nonlocal magic}, \preprint{2608.28563}.
+\bibitem{Viscardi} M.~Viscardi, L.~Leone and A.~Hamma, \emph{Non-local Magic: closed-form solution and equivalence with magic of purification}, \preprint{2609.04119}.
+\bibitem{LiFlow} X.~Li, T.-C.~Lin, J.~McGreevy and B.~Shi, \emph{Strict area law entanglement versus chirality}, \preprint{2408.10306}.
+\bibitem{KimJ} I.~H.~Kim, B.~Shi, K.~Kato and V.~V.~Albert, \emph{Modular commutator in gapped quantum many-body systems}, \preprint{2110.10400}.
+\bibitem{Zou} Y.~Zou, B.~Shi, J.~Sorce, I.~T.~Lim and I.~H.~Kim, \emph{Modular Commutators in Conformal Field Theory}, \preprint{2206.00027}.
+\bibitem{Vardhan} S.~Vardhan, B.~Shi, I.~H.~Kim and Y.~Zou, \emph{Chirality, magic, and quantum correlations in multipartite quantum states}, \preprint{2503.10764}.
+\bibitem{Chitambar} E.~Chitambar et al., \emph{Everything You Always Wanted to Know About LOCC (But Were Afraid to Ask)}, \preprint{1210.4583}.
+\bibitem{Bennett} C.~H.~Bennett et al., \emph{Exact and Asymptotic Measures of Multipartite Pure State Entanglement}, \preprint{quant-ph/9908073}.
+\bibitem{Jensen} A.~K.~Jensen and P.~Vrana, \emph{The asymptotic spectrum of LOCC transformations}, \preprint{1807.05130}.
+\bibitem{Hoeffding} W.~Hoeffding, \href{https://doi.org/10.1080/01621459.1963.10500830}{\emph{Probability Inequalities for Sums of Bounded Random Variables}}.
+\bibitem{Teleport} C.~H.~Bennett et al., \href{https://doi.org/10.1103/PhysRevLett.70.1895}{\emph{Teleporting an unknown quantum state via dual classical and Einstein-Podolsky-Rosen channels}}.
+\bibitem{CaoCode} C.~Cao, G.~Cheng, K.~Karthikeyan, C.~Li and J.~Preskill, \emph{State-dependent geometries from magic-enriched quantum codes}, \preprint{2603.13475v3}.
+\bibitem{CC} P.~Calabrese and J.~Cardy, \emph{Entanglement entropy and conformal field theory}, \preprint{0905.4013}.
+\bibitem{Sheikh} M.~M.~Sheikh-Jabbari and H.~Yavartanoo, \emph{Excitation Entanglement Entropy in 2d Conformal Field Theories}, \preprint{1605.00341}.
+\bibitem{ChenFlow} Y.~Chen, X.~Dong, A.~Lewkowycz and X.-L.~Qi, \emph{Modular Flow as a Disentangler}, \preprint{1806.09622}.
+\bibitem{Caminiti} J.~Caminiti et al., \emph{Geometric modular flows in 2d CFT and beyond}, \preprint{2502.02633}.
+\bibitem{LM} A.~Lewkowycz and J.~Maldacena, \emph{Generalized gravitational entropy}, \preprint{1304.4926}.
+\bibitem{CaoBack} C.~Cao et al., \emph{Gravitational back-reaction is magical}, \preprint{2403.07056}.
+\bibitem{D1D5} S.~G.~Avery, B.~D.~Chowdhury and S.~D.~Mathur, \emph{Deforming the D1D5 CFT away from the orbifold point}, \preprint{1002.3132}.
+\bibitem{Cardy} J.~Cardy and E.~Tonni, \emph{Entanglement hamiltonians in two-dimensional conformal field theory}, \preprint{1608.01283}.
+\newpage
+{\sffamily\bfseries\Large References \textcolor{muted}{\small\enspace continued}}\par\medskip
+\bibitem{Hung} L.~Y.~Hung and G.~Wong, \emph{Entanglement branes and factorization in conformal field theory}, \preprint{1912.11201}.
+\bibitem{Peschel} I.~Peschel and V.~Eisler, \emph{Reduced density matrices and entanglement entropy in free lattice models}, \preprint{0906.1663}.
+\bibitem{BH} J.~D.~Brown and M.~Henneaux, \href{https://inspirehep.net/literature/231928}{\emph{Central Charges in the Canonical Realization of Asymptotic Symmetries: An Example from Three-Dimensional Gravity}}.
+\bibitem{RT} S.~Ryu and T.~Takayanagi, \emph{Holographic Derivation of Entanglement Entropy from AdS/CFT}, \preprint{hep-th/0603001}.
+\bibitem{HRT} V.~E.~Hubeny, M.~Rangamani and T.~Takayanagi, \emph{A Covariant Holographic Entanglement Entropy Proposal}, \preprint{0705.0016}.
+\bibitem{Wall} A.~C.~Wall, \emph{Maximin Surfaces, and the Strong Subadditivity of the Covariant Holographic Entanglement Entropy}, \preprint{1211.3494}.
+\bibitem{Bilson} S.~Bilson, \emph{Extracting Spacetimes using the AdS/CFT Conjecture: Part II}, \preprint{1012.1812}.
+\bibitem{Chae} J.-S.~Chae, \emph{Covariant Holographic Entanglement Entropy Inversion to Reconstruct Bulk Geometry}, \preprint{2605.16459}.
+\bibitem{deHaro} S.~de Haro, K.~Skenderis and S.~N.~Solodukhin, \emph{Holographic Reconstruction of Spacetime and Renormalization in the AdS/CFT Correspondence}, \preprint{hep-th/0002230}.
+\bibitem{FLM} T.~Faulkner, A.~Lewkowycz and J.~Maldacena, \emph{Quantum corrections to holographic entanglement entropy}, \preprint{1307.2892}.
+\bibitem{Zang} Y.~Zang, \emph{Entanglement Measure Response to Modular Flow and Chiral Topological Phases}, \preprint{2603.09717}.
+\bibitem{CaoArea} C.~Cao, \emph{Non-trivial Area Operators Require Non-local Magic}, \preprint{2306.14996}.
+\bibitem{Akella} S.~Akella, \emph{Tripartite nonlocal magic from reflected and negativity spectra}, \preprint{2611.13071}.
+\bibitem{Goto} K.~Goto and H.~Fujimura, \emph{Magic Gives SYK Its Spacetime}, \preprint{2612.42261}.
+\bibitem{Brown} E.~Brown, N.~Bao and S.~Nezami, \emph{Non-linear Holographic Entanglement Entropy Inequalities for Single Boundary 2D CFT}, \preprint{1508.05441}.
+\bibitem{KimGeometry} I.~H.~Kim et al., \emph{Conformal geometry from entanglement}, \preprint{2404.03725}.
+\bibitem{LiMetric} R.~Li, \emph{When does a state-dependent proto-area define a bulk geometry?}, \preprint{2606.22598}.
+\bibitem{Held} J.~Held, M.~Kaplan, D.~Marolf and J.-q.~Wu, \emph{Link-area commutators in AdS${}_3$ area-networks}, \preprint{2401.02487}.
+\bibitem{Benedetti} V.~Benedetti, A.~Dabholkar and M.~Dalmonte, \emph{Universality of Magic in Local Quantum Field Theory}, \preprint{2607.16403}.
+\bibitem{Ju} X.-X.~Ju and E.~Root, \emph{Holographic Entanglement Distinguishes Spacetime from Space}, \preprint{2612.46673}.
+\bibitem{Wu} B.~Wu, \emph{On holographic thermalization and gravitational collapse of massless scalar fields}, \preprint{1208.1393}.
+\bibitem{KO} G.~Calabrese, I.~Hinder and S.~Husa, \emph{Numerical stability for finite difference approximations of Einstein's equations}, \preprint{gr-qc/0503056}.
+\end{thebibliography}
+\endgroup
+\end{document}
